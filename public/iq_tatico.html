@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental.Gol - Curso IQ Tático</title>
+    <link rel="icon" type="image/png" href="imagens/logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+<style>
+      
+        html {
+            scroll-behavior: smooth; 
+            scroll-padding-top: 2rem;   
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+       
+        .text-brand-green { color: #26a69a; }
+        .bg-brand-green { background-color: #26a69a; }
+        .border-brand-green { border-color: #26a69a; }
+        .bg-dark-navy { background-color: #1a2533; }
+        .text-dark-navy { color: #1a2533; } /* <-- Adicionado da Home para o botão do header */
+        .bg-footer-navy { background-color: #0d151f; }
+
+      
+        .hover\:bg-brand-green:hover { background-color: #26a69a !important; }
+        .hover\:text-brand-green:hover { color: #26a69a !important; }
+        .hover\:border-brand-green:hover { border-color: #26a69a !important; }
+        .hover\:bg-dark-navy:hover { background-color: #1a2533 !important; }
+        .hover\:text-dark-navy:hover { color: #1a2533 !important; }
+        .hover\:border-dark-navy:hover { border-color: #1a2533 !important; }
+
+      
+        .shadow-glow {
+            box-shadow: 0 0 40px rgba(38, 166, 154, 0.4);
+        }
+
+      
+        @keyframes drawArrow {
+            from { stroke-dashoffset: 200; }
+            to { stroke-dashoffset: 0; }
+        }
+        .animate-draw {
+            stroke-dasharray: 200;
+            animation: drawArrow 2s ease-in-out infinite alternate;
+        }
+
+        
+        .card-premium {
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-premium:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px -12px rgba(38, 166, 154, 0.15);
+        }
+
+     
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+      
+        .premium-reveal {
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            filter: blur(8px);
+            transition: all 1.8s cubic-bezier(0.25, 1, 0.3, 1);
+        }
+        .premium-reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+      
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20%;
+            height: 200%;
+            opacity: 0;
+            transform: rotate(30deg);
+            background: linear-gradient(
+                to right, 
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+        }
+        .btn-shine:hover::after {
+            opacity: 1;
+            left: 130%;
+            transition: left 1.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease-out;
+        }
+
+        .whatsapp-link {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 99999;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .whatsapp-link svg {
+            width: 35px;
+            height: 35px;
+            position: relative;
+            z-index: 2;
+        }
+        .whatsapp-link::before,
+        .whatsapp-link::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #25d366;
+            opacity: 0.5;
+            z-index: 1;
+            animation: pulse-wave 2s infinite;
+        }
+        .whatsapp-link::after {
+            animation-delay: 1s;
+        }
+        @keyframes pulse-wave {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+        .status-tooltip {
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%) translateX(10px);
+            background: rgba(10, 20, 35, 0.9);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            padding: 8px 15px;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .status-tooltip::after {
+            content: '';
+            position: absolute;
+            right: -5px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-left: 6px solid rgba(10, 20, 35, 0.9);
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+        }
+        .whatsapp-link:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.6);
+        }
+        .whatsapp-link:hover .status-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(-50%) translateX(0);
+        }
+        .whatsapp-link:hover::before,
+        .whatsapp-link:hover::after {
+            animation: none;
+            transform: scale(1);
+            opacity: 0;
+        }
+
+
+
+     
+        .card-wrapper-white { position: relative; z-index: 1; }
+        .card-glow-white { position: absolute; inset: 0; border-radius: 0.75rem; background-color: rgba(255, 255, 255, 0.05); overflow: hidden; z-index: 0; }
+        .card-glow-white::before {
+            content: ''; position: absolute; top: 50%; left: 50%; width: 250%; height: 250%;
+            background: conic-gradient(from 0deg, transparent 70%, #ffffff 100%);
+            animation: spin-light 4s linear infinite; transform: translate(-50%, -50%);
+            opacity: 0; transition: opacity 0.2s ease-in-out;
+        }
+        .card-wrapper-white:hover .card-glow-white::before { opacity: 1; }
+        @keyframes spin-light {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+
+
+    </style>
+</head>
+<body class="bg-white text-gray-800 antialiased overflow-x-hidden">
+
+    
+    <header class="fixed top-0 w-full bg-white border-b border-gray-100 z-50 transition-all duration-500" id="navbar">
+        <nav class="container mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-2 hover:scale-105 transition-transform duration-500 cursor-pointer">
+                <img src="imagens/logo.png" alt="Mental.Gol Logo" class="h-10 md:h-12 object-contain">
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8 font-heading font-bold text-xs tracking-widest text-gray-600">
+                <a href="index.html" class="hover:text-brand-green transition-colors duration-300">HOME</a>
+                <a href="iq_tatico.html" class="text-brand-green">IQ TÁTICO</a>
+                <a href="dvd_highlights.html" class="hover:text-brand-green transition-colors duration-300">DVD/HIGHLIGHTS</a>
+                <a href="consultoria.html" class="hover:text-brand-green transition-colors duration-300">CONSULTORIA</a>
+            </div>
+
+            <a href="https://wa.me/5511999999999" target="_blank" class="bg-white border border-brand-green text-brand-green px-6 py-1.5 rounded text-xs font-bold tracking-widest hover:bg-brand-green hover:text-white font-heading btn-shine transition-all duration-300 transform hover:scale-105">FALE CONOSCO</a>
+        </nav>
+    </header>
+
+   
+    <section id="hero" class="pt-40 pb-24 px-4 overflow-hidden relative bg-white flex flex-col justify-center min-h-[85vh]">
+       
+        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-full max-w-3xl h-full pointer-events-none opacity-20 blur-[100px] bg-gradient-to-b from-brand-green to-transparent -z-10"></div>
+        
+       <div class="container mx-auto w-full text-center relative z-10 flex flex-col items-center">
+            
+            <h1 class="flex flex-col items-center justify-center w-full text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight text-dark-navy font-heading uppercase tracking-tighter mb-4 premium-reveal">
+                <span class="whitespace-nowrap">Futebol é jogado com os pés,</span>
+                <span class="text-brand-green whitespace-nowrap">mas é decidido pela mente</span>
+            </h1>
+            
+            
+            <div class="w-32 h-1.5 bg-brand-green mx-auto mb-10 rounded-full shadow-glow premium-reveal delay-100"></div>
+            
+            <p class="text-gray-500 leading-relaxed text-sm md:text-base max-w-2xl mx-auto mb-12 premium-reveal delay-300">
+                O <strong>IQ TÁTICO</strong> ensina os comportamentos que todo jogador precisa dominar para interpretar o jogo, gerir espaço e tempo e tomar decisões melhores dentro de campo
+            </p>
+            
+            <div class="pt-4 premium-reveal delay-400">
+                <a href="#oferta" class="inline-block bg-brand-green text-white px-10 py-5 rounded-lg font-heading font-extrabold text-sm shadow-glow uppercase tracking-widest transform hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(38,166,154,0.4)] transition-all duration-300 btn-shine">
+                    COMEÇAR MINHA EVOLUÇÃO
+                </a>
+                <p class="text-xs text-gray-400 mt-6 font-bold tracking-wider flex flex-col md:flex-row items-center justify-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-green hidden md:block"></i> 
+                    <span>Curso online <span class="hidden md:inline">•</span> Aplicável para qualquer posição <span class="hidden md:inline">•</span> Acesso imediato</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50 border-t border-gray-100">
+        <div class="container mx-auto max-w-6xl px-4 flex flex-col md:flex-row items-center justify-center gap-12 lg:gap-16">
+            
+        <div class="md:w-1/2 lg:w-5/12 max-w-md w-full mx-auto premium-reveal">
+    <div class="relative py-4">
+        <img src="imagens/confuso_.png" alt="Jogador frustrado" class="w-full h-[450px] object-cover object-center animate-float rounded-lg shadow-lg">
+    </div>
+</div>
+            
+            <div class="md:w-1/2 space-y-6 premium-reveal delay-100">
+                <h2 class="text-3xl md:text-5xl font-extrabold text-dark-navy font-heading uppercase leading-tight mb-6">
+                    O problema não é falta de esforço,<br>
+                    <span class="text-brand-green">É falta de leitura de jogo</span>
+                </h2>
+                
+                <p class="text-gray-500 text-lg hover:text-gray-700 transition-colors duration-500">
+                    Futebol é um jogo de espaço cada vez mais reduzido e de tempo cada vez mais curto. Quem entende o jogo antecipa.
+                     Quem não entende, reage
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+
+<section class="py-20 bg-gray-50 border-y border-gray-100 px-4">
+    <div class="container mx-auto max-w-5xl text-center">
+        <h3 class="text-2xl md:text-3xl font-black text-brand-green mb-16 uppercase tracking-wider font-heading premium-reveal">
+            E no futebol atual, quem reage chega atrasado
+        </h3>
+
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto text-left">
+
+            <div class="card-wrapper-green group p-[5px] rounded-xl card-premium premium-reveal delay-100 bg-gray-200">
+                <div class="card-glow-green" style="border-radius: 0.75rem;"></div>
+                <div class="relative z-10 bg-white p-8 rounded-[0.65rem] shadow-sm group">
+                    <div class="flex items-center gap-3 mb-6 border-b border-red-100 pb-4">
+                        <div class="bg-red-500 rounded-full p-1 group-hover:scale-110 transition duration-300"><i data-lucide="x" class="w-5 h-5 text-white"></i></div>
+                        <h4 class="font-bold text-lg uppercase text-dark-navy">LEITURA DE JOGO BÁSICA</h4>
+                    </div>
+                    <ul class="space-y-5">
+                        <li class="flex items-start gap-3 text-gray-600 font-medium group-hover:text-red-500 transition-colors duration-300">
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-red-400 mt-0.5"></i>
+                            Tem dúvida de posicionamento
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-600 font-medium group-hover:text-red-500 transition-colors duration-300">
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-red-400 mt-0.5"></i>
+                            Toma decisões tardias e erradas
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-600 font-medium group-hover:text-red-500 transition-colors duration-300">
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-red-400 mt-0.5"></i>
+                            Chega atrasado nas jogadas
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-600 font-medium group-hover:text-red-500 transition-colors duration-300">
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-red-400 mt-0.5"></i>
+                            Participa pouco no jogo
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+           
+<div class="card-wrapper-green group p-[5px] rounded-xl card-premium premium-reveal delay-200 bg-gray-200">
+    <div class="card-glow-green" style="border-radius: 0.75rem;"></div>
+    <div class="relative z-10 bg-white p-8 rounded-[0.65rem] shadow-sm group">
+                    <div class="flex items-center gap-3 mb-6 border-b border-brand-green/20 pb-4">
+                        <div class="bg-brand-green rounded-full p-1 group-hover:scale-110 transition duration-300"><i data-lucide="check" class="w-5 h-5 text-white"></i></div>
+                        <h4 class="font-bold text-lg uppercase text-dark-navy">LEITURA DE JOGO DE ELITE</h4>
+                    </div>
+                    <ul class="space-y-5">
+                        <li class="flex items-start gap-3 text-gray-800 font-bold group-hover:text-brand-green transition-colors duration-300">
+                            <i data-lucide="arrow-right-circle" class="w-5 h-5 text-brand-green mt-0.5"></i>
+                            Sabe exatamente onde se posicionar
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-800 font-bold group-hover:text-brand-green transition-colors duration-300">
+                            <i data-lucide="arrow-right-circle" class="w-5 h-5 text-brand-green mt-0.5"></i>
+                            Toma decisões rapidamente
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-800 font-bold group-hover:text-brand-green transition-colors duration-300">
+                            <i data-lucide="arrow-right-circle" class="w-5 h-5 text-brand-green mt-0.5"></i>
+                            Se antecipa nas jogadas
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-800 font-bold group-hover:text-brand-green transition-colors duration-300">
+                            <i data-lucide="arrow-right-circle" class="w-5 h-5 text-brand-green mt-0.5"></i>
+                            Participa bastante do jogo
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="py-24 bg-white px-4 overflow-hidden relative">
+    <div class="absolute right-0 top-0 opacity-40 pointer-events-none">
+        <i data-lucide="brain" class="w-96 h-96 -mt-20 -mr-20 text-brand-green"></i>
+    </div>
+    
+    <div class="container mx-auto max-w-5xl text-center relative z-10">
+        <span class="text-brand-green font-bold text-xs uppercase tracking-widest mb-4 block premium-reveal">A Solução</span>
+        <h2 class="text-3xl md:text-5xl font-black text-dark-navy font-heading uppercase leading-tight mb-8 premium-reveal delay-100">
+            Criamos o <span class="text-brand-green">IQ TÁTICO</span> para ajudar atletas a atingirem seu nível máximo no jogo
+        </h2>
+        
+        <p class="text-gray-600 text-lg md:text-xl max-w-5xl mx-auto leading-relaxed mb-16 premium-reveal delay-200 text-center">
+            É um curso criado para desenvolver a <span class="text-brand-green">inteligência de jogo</span> do atleta. Aqui, o jogador aprende a reconhecer e dominar os comportamentos que influenciam diretamente suas decisões dentro de campo
+        </p>
+
+      
+        <div class="relative max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-2xl mb-12 premium-reveal hover:scale-[1.02] transition-transform duration-700">
+
+
+<video autoplay muted loop playsinline
+    class="w-full"
+    style="filter: contrast(1.05) brightness(0.9) saturate(0.85); aspect-ratio: 18/9; transform: scale(1); object-fit: cover;">
+    <source src="imagens/analise.mp4" type="video/mp4">
+</video>
+
+
+<div class="absolute inset-0 pointer-events-none"
+     style="background: linear-gradient(135deg, rgba(26,37,51,0.35) 0%, rgba(38,166,154,0.05) 50%, rgba(26,37,51,0.45) 100%);"></div>
+
+
+<div class="absolute inset-0 pointer-events-none"
+     style="box-shadow: inset 0 0 60px rgba(0,0,0,0.3);"></div>
+            <div class="absolute bottom-5 right-5 bg-dark-navy/70 backdrop-blur-md border border-brand-green/40 text-white px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest z-20 flex items-center gap-2 shadow-lg">
+    <span class="w-2 h-2 bg-brand-green rounded-full animate-pulse flex-shrink-0"></span>
+    <i data-lucide="video" class="w-3.5 h-3.5 text-brand-green"></i>
+    Análise em Vídeo
+</div>
+
+           
+
+        </div>
+
+        <h3 class="text-2xl md:text-3xl font-black text-dark-navy font-heading italic mb-10 premium-reveal">
+            <span class="text-brand-green">" </span>O jogo continua o mesmo...<br>
+            O que muda é a forma como o atleta passa a enxergá-lo<span class="text-brand-green"> "</span>
+        </h3>
+
+       <div class="flex flex-col lg:flex-row items-center justify-center gap-4 w-full max-w-5xl mx-auto premium-reveal">
+    <div class="flex items-center gap-2 text-sm font-bold text-gray-700 bg-gray-50 px-5 py-3 rounded-full border-2 border-gray-300 hover:-translate-y-1 transition-transform cursor-default shadow-sm hover:shadow-md whitespace-nowrap">
+        <i data-lucide="check" class="w-5 h-5 text-brand-green"></i> Aplicável para qualquer posição
+    </div>
+    <div class="flex items-center gap-2 text-sm font-bold text-gray-700 bg-gray-50 px-5 py-3 rounded-full border-2 border-gray-300 hover:-translate-y-1 transition-transform cursor-default shadow-sm hover:shadow-md whitespace-nowrap">
+        <i data-lucide="check" class="w-5 h-5 text-brand-green"></i> Baseado em situações reais
+    </div>
+    <div class="flex items-center gap-2 text-sm font-bold text-gray-700 bg-gray-50 px-5 py-3 rounded-full border-2 border-gray-300 hover:-translate-y-1 transition-transform cursor-default shadow-sm hover:shadow-md whitespace-nowrap">
+        <i data-lucide="check" class="w-5 h-5 text-brand-green"></i> Conteúdo direto e objetivo
+    </div>
+</div>
+
+   
+        <div class="mt-12 text-center premium-reveal delay-100">
+            <a href="#oferta" class="inline-block bg-brand-green text-white px-10 py-5 rounded-lg font-heading font-extrabold text-sm shadow-glow uppercase tracking-widest transform hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(38,166,154,0.4)] transition-all duration-300 btn-shine">
+                COMEÇAR MINHA EVOLUÇÃO
+            </a>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+ 
+    <section class="py-24 bg-gray-50 px-4 border-y border-gray-200">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16 premium-reveal">
+                <h2 class="text-3xl md:text-4xl font-black text-dark-navy font-heading uppercase mb-6">
+                    Como o <span class="text-brand-green">IQ TÁTICO</span> desenvolve a inteligência de jogo
+                </h2>
+                <p class="text-gray-600 max-w-5xl mx-auto text-lg md:text-xl leading-relaxed text-center">
+    O curso foi estruturado para ensinar, de forma clara e prática, os comportamentos que influenciam diretamente as decisões dentro do jogo. 
+    Tudo é explicado utilizando <span class="text-brand-green">situações reais</span> de partida
+</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+              
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 card-premium group relative premium-reveal">
+                   
+                    <div class="absolute inset-x-0 -top-px h-1 bg-brand-green rounded-t-2xl group-hover:h-4 transition-all duration-300"></div>
+                    
+                    <div class="w-14 h-14 bg-gray-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-white group-hover:shadow-md transition-all duration-300 group-hover:rotate-12">
+                        <i data-lucide="video" class="w-6 h-6 text-gray-500 group-hover:text-brand-green transition-colors duration-300"></i>
+                    </div>
+                    <h4 class="font-black text-xl text-dark-navy uppercase mb-4 font-heading tracking-wide group-hover:text-brand-green transition-colors duration-300">
+                        1. Situação Real de Jogo
+                    </h4>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Cada conceito é apresentado através de lances reais de partidas profissionais. O atleta observa a situação e entende o contexto da jogada
+                    </p>
+                </div>
+
+            
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 card-premium group relative md:-translate-y-4 premium-reveal delay-100">
+                    <!-- Borda superior animada -->
+                    <div class="absolute inset-x-0 -top-px h-1 bg-brand-green rounded-t-2xl group-hover:h-4 transition-all duration-300"></div>
+                    
+                    <div class="w-14 h-14 bg-gray-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-white group-hover:shadow-md transition-all duration-300 group-hover:scale-110">
+                        <i data-lucide="search" class="w-6 h-6 text-gray-500 group-hover:text-brand-green transition-colors duration-300"></i>
+                    </div>
+                    <h4 class="font-black text-xl text-dark-navy uppercase mb-4 font-heading tracking-wide group-hover:text-brand-green transition-colors duration-300">
+                        2. Análise da Decisão
+                    </h4>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                        A jogada é dissecada para mostrar:
+                    </p>
+                    <ul class="text-xs text-gray-500 space-y-2">
+                        <li class="flex items-start gap-2 hover:text-dark-navy transition-colors"><i data-lucide="minus" class="w-4 h-4 text-brand-green"></i> Quais eram as opções disponíveis</li>
+                        <li class="flex items-start gap-2 hover:text-dark-navy transition-colors"><i data-lucide="minus" class="w-4 h-4 text-brand-green"></i> Qual decisão foi tomada</li>
+                        <li class="flex items-start gap-2 hover:text-dark-navy transition-colors"><i data-lucide="minus" class="w-4 h-4 text-brand-green"></i> Como identificar a maior vantagem</li>
+                    </ul>
+                </div>
+
+               
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 card-premium group relative premium-reveal delay-200">
+                    <div class="absolute inset-x-0 -top-px h-1 bg-brand-green rounded-t-2xl group-hover:h-4 transition-all duration-300"></div>
+                    
+                    <div class="w-14 h-14 bg-gray-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-white group-hover:shadow-md transition-all duration-300 group-hover:-rotate-12">
+                        <!-- Ícone alterado de brain-circuit para brain -->
+                        <i data-lucide="brain" class="w-6 h-6 text-gray-500 group-hover:text-brand-green transition-colors duration-300"></i>
+                    </div>
+                    <h4 class="font-black text-xl text-dark-navy uppercase mb-4 font-heading tracking-wide group-hover:text-brand-green transition-colors duration-300">
+                        3. Compreensão
+                    </h4>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        O atleta aprende qual comportamento deve dominar para tomar melhores decisões quando situações semelhantes aparecerem no seu próprio jogo
+                    </p>
+                </div>
+                </div>
+           
+
+<div class="text-center premium-reveal">
+    <div class="bg-dark-navy inline-block px-16 py-10 rounded-2xl shadow-xl">
+        <p class="text-lg md:text-xl font-black text-white font-heading uppercase whitespace-nowrap">
+            O objetivo não é decorar jogadas
+        </p>
+        <div class="w-16 h-1 bg-brand-green mx-auto my-4 rounded-full"></div>
+        <p class="text-lg md:text-xl font-black text-brand-green font-heading uppercase whitespace-nowrap">
+            É aprender a interpretar o jogo
+        </p>
+    </div>
+</div>
+
+
+        </div>
+    </section>
+
+
+
+
+
+
+
+    <section class="py-24 bg-dark-navy text-white px-4">
+        <div class="container mx-auto max-w-7xl">
+            <div class="text-center mb-16 max-w-3xl mx-auto premium-reveal">
+                <span class="text-brand-green font-bold text-xs uppercase tracking-widest mb-4 block">Conteúdo Programático</span>
+                <h2 class="text-3xl md:text-4xl font-black font-heading uppercase leading-tight mb-6">
+                    Comportamentos que todo jogador <span class="text-brand-green">precisa</span> dominar
+                </h2>
+                <p class="text-gray-400 text-sm md:text-base">
+                    No <span class="text-brand-green">IQ TÁTICO</span>, o atleta aprende a reconhecer e aplicar conceitos presentes no futebol profissional, aplicáveis independentemente da posição do jogador
+                </p>
+            </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+             
+                <div class="premium-reveal h-full">
+                    <div class="card-wrapper-white group p-[5px] rounded-xl flex flex-col h-full hover:-translate-y-2 transition-transform duration-300">
+                        <div class="card-glow-white rounded-xl"></div>
+                        <div class="relative z-10 bg-[#1c2837] group-hover:bg-[#233143] transition-colors duration-300 rounded-xl p-6 flex flex-col h-full flex-grow">
+                            <h4 class="font-bold text-lg mb-4 text-white font-heading h-14">Como o futebol realmente funciona</h4>
+                            <ul class="text-xs text-gray-400 space-y-3 mb-6 flex-grow">
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Por que o futebol é um jogo de decisões</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> O papel do tempo e do espaço</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Como surgem as vantagens</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Por que simplificar o jogo</li>
+                            </ul>
+                            <div class="bg-brand-green/20 p-3 rounded-lg border border-brand-green/30 mt-auto group-hover:bg-brand-green/30 transition-colors">
+                                <p class="text-[11px] font-medium text-brand-green"><strong class="text-white">💡 Resultado:</strong> Você começa a enxergar o jogo de forma diferente da maioria</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="premium-reveal delay-[400ms] h-full">
+                    <div class="card-wrapper-white group p-[5px] rounded-xl flex flex-col h-full hover:-translate-y-2 transition-transform duration-300">
+                        <div class="card-glow-white rounded-xl"></div>
+                        <div class="relative z-10 bg-[#1c2837] group-hover:bg-[#233143] transition-colors duration-300 rounded-xl p-6 flex flex-col h-full flex-grow">
+                            <h4 class="font-bold text-lg mb-4 text-white font-heading h-14">Quando você está <br>perto da bola</h4>
+                            <ul class="text-xs text-gray-400 space-y-3 mb-6 flex-grow">
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Quando conduzir e quando soltar a bola</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Como criar vantagem no marcador</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Como se movimentar para apoiar</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Como atacar espaços com eficiência</li>
+                            </ul>
+                            <div class="bg-brand-green/20 p-3 rounded-lg border border-brand-green/30 mt-auto group-hover:bg-brand-green/30 transition-colors">
+                                <p class="text-[11px] font-medium text-brand-green"><strong class="text-white">💡 Resultado:</strong> Você deixa de ser previsível e participa mais</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="premium-reveal delay-[800ms] h-full">
+                    <div class="card-wrapper-white group p-[5px] rounded-xl flex flex-col h-full hover:-translate-y-2 transition-transform duration-300">
+                        <div class="card-glow-white rounded-xl"></div>
+                        <div class="relative z-10 bg-[#1c2837] group-hover:bg-[#233143] transition-colors duration-300 rounded-xl p-6 flex flex-col h-full flex-grow">
+                            <h4 class="font-bold text-lg mb-4 text-white font-heading h-14">Como defender jogadores inteligentes</h4>
+                            <ul class="text-xs text-gray-400 space-y-3 mb-6 flex-grow">
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Comportamento no 1x1 defensivo</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Quando pressionar e quando conter</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Como fechar linhas de passe</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Como evitar vantagem adversária</li>
+                            </ul>
+                            <div class="bg-brand-green/20 p-3 rounded-lg border border-brand-green/30 mt-auto group-hover:bg-brand-green/30 transition-colors">
+                                <p class="text-[11px] font-medium text-brand-green"><strong class="text-white">💡 Resultado:</strong> Você começa a dificultar o jogo do rival e roubar bolas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+          
+                <div class="premium-reveal delay-[1200ms] h-full">
+                    <div class="card-wrapper-white group p-[5px] rounded-xl flex flex-col h-full hover:-translate-y-2 transition-transform duration-300">
+                        <div class="card-glow-white rounded-xl"></div>
+                        <div class="relative z-10 bg-[#1c2837] group-hover:bg-[#233143] transition-colors duration-300 rounded-xl p-6 flex flex-col h-full flex-grow">
+                            <h4 class="font-bold text-lg mb-4 text-white font-heading h-14">Pensar antes, durante e depois</h4>
+                            <ul class="text-xs text-gray-400 space-y-3 mb-6 flex-grow">
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Como ler o jogo antes de receber</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> O que analisar durante a ação</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Como reagir rápido no pós-jogada</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Como antecipar acontecimentos</li>
+                            </ul>
+                            <div class="bg-brand-green/20 p-3 rounded-lg border border-brand-green/30 mt-auto group-hover:bg-brand-green/30 transition-colors">
+                                <p class="text-[11px] font-medium text-brand-green"><strong class="text-white">💡 Resultado:</strong> Você começa a jogar sempre um passo à frente</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+             
+                <div class="premium-reveal delay-[600ms] h-full">
+                    <div class="card-wrapper-white group p-[5px] rounded-xl flex flex-col h-full hover:-translate-y-2 transition-transform duration-300">
+                        <div class="card-glow-white rounded-xl"></div>
+                        <div class="relative z-10 bg-[#1c2837] group-hover:bg-[#233143] transition-colors duration-300 rounded-xl p-6 flex flex-col h-full flex-grow">
+                            <h4 class="font-bold text-lg mb-4 text-white font-heading h-14">Jogar quando a bola <br>está longe</h4>
+                            <ul class="text-xs text-gray-400 space-y-3 mb-6 flex-grow">
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Movimentação fora do centro do jogo</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Criar espaço para companheiros</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Como usar amplitude e profundidade</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Atacar espaços sem a bola</li>
+                            </ul>
+                            <div class="bg-brand-green/20 p-3 rounded-lg border border-brand-green/30 mt-auto group-hover:bg-brand-green/30 transition-colors">
+                                <p class="text-[11px] font-medium text-brand-green"><strong class="text-white">💡 Resultado:</strong> Influencie o jogo mesmo sem tocar na bola</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            
+                <div class="premium-reveal delay-[1000ms] h-full">
+                    <div class="card-wrapper-white group p-[5px] rounded-xl flex flex-col h-full hover:-translate-y-2 transition-transform duration-300">
+                        <div class="card-glow-white rounded-xl"></div>
+                        <div class="relative z-10 bg-[#1c2837] group-hover:bg-[#233143] transition-colors duration-300 rounded-xl p-6 flex flex-col h-full flex-grow">
+                            <h4 class="font-bold text-lg mb-4 text-white font-heading h-14">Defender como time organizado</h4>
+                            <ul class="text-xs text-gray-400 space-y-3 mb-6 flex-grow">
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Proteger as zonas perigosas do campo</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Manter o time compacto</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Pressionar no momento certo</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Posicionamento dentro da área</li>
+                            </ul>
+                            <div class="bg-brand-green/20 p-3 rounded-lg border border-brand-green/30 mt-auto group-hover:bg-brand-green/30 transition-colors">
+                                <p class="text-[11px] font-medium text-brand-green"><strong class="text-white">💡 Resultado:</strong> Defenda com inteligência, não só correndo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+             
+                <div class="premium-reveal delay-[1400ms] h-full">
+                    <div class="card-wrapper-white group p-[5px] rounded-xl flex flex-col h-full hover:-translate-y-2 transition-transform duration-300">
+                        <div class="card-glow-white rounded-xl"></div>
+                        <div class="relative z-10 bg-[#1c2837] group-hover:bg-[#233143] transition-colors duration-300 rounded-xl p-6 flex flex-col h-full flex-grow">
+                            <h4 class="font-bold text-lg mb-4 text-white font-heading h-14">Ganhar vantagem em bolas paradas</h4>
+                            <ul class="text-xs text-gray-400 space-y-3 mb-6 flex-grow">
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Movimentos que confundem a marcação</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Atacar a bola com vantagem</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Posicionamento defensivo seguro</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Uso de agressividade e timing</li>
+                            </ul>
+                            <div class="bg-brand-green/20 p-3 rounded-lg border border-brand-green/30 mt-auto group-hover:bg-brand-green/30 transition-colors">
+                                <p class="text-[11px] font-medium text-brand-green"><strong class="text-white">💡 Resultado:</strong> Aproveite momentos que decidem os jogos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+              
+                <div class="premium-reveal delay-[1800ms] h-full">
+                    <div class="card-wrapper-white group p-[5px] rounded-xl flex flex-col h-full hover:-translate-y-2 transition-transform duration-300">
+                        <div class="card-glow-white rounded-xl"></div>
+                        <div class="relative z-10 bg-[#1c2837] group-hover:bg-[#233143] transition-colors duration-300 rounded-xl p-6 flex flex-col h-full flex-grow">
+                            <h4 class="font-bold text-lg mb-4 text-white font-heading h-14">Evolução Contínua</h4>
+                            <ul class="text-xs text-gray-400 space-y-3 mb-6 flex-grow">
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Como pensar durante a partida</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Analisar e mapear o próprio jogo</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Identificar erros e corrigir falhas</li>
+                                <li class="flex items-start gap-2 group-hover:text-white transition-colors duration-300"><i data-lucide="check" class="w-3 h-3 mt-1 text-brand-green flex-shrink-0"></i> Como acelerar sua evolução tática</li>
+                            </ul>
+                            <div class="bg-brand-green/20 p-3 rounded-lg border border-brand-green/30 mt-auto group-hover:bg-brand-green/30 transition-colors">
+                                <p class="text-[11px] font-medium text-brand-green"><strong class="text-white">💡 Resultado:</strong> Aprenda a evoluir sozinho, fora do treino</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+<section class="py-24 bg-white px-4 border-b border-gray-100">
+        <div class="container mx-auto max-w-5xl">
+            <div class="text-center mb-16 premium-reveal">
+                <h2 class="text-3xl md:text-4xl font-black text-dark-navy font-heading uppercase mb-4">
+                    O <span class="text-brand-green">IQ TÁTICO</span> não é para qualquer jogador
+                </h2>
+                <p class="text-gray-500 text-lg">
+                    Este curso foi criado para atletas que realmente querem evoluir dentro de campo
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-0 overflow-hidden rounded-2xl border border-gray-200 shadow-lg premium-reveal delay-100 transition-all duration-500 hover:shadow-xl">
+    
+    <div class="bg-brand-green/5 p-10 md:p-14 border-b md:border-b-0 md:border-r border-gray-200 group/card1">
+        <h3 class="flex items-center gap-3 text-2xl font-black text-dark-navy font-heading uppercase mb-8">
+            <div class="bg-brand-green text-white p-2 rounded transition-transform duration-300 group-hover/card1:scale-110">
+                <i data-lucide="check" class="w-6 h-6"></i>
+            </div>
+            PARA QUEM É
+        </h3>
+        <p class="text-sm text-gray-600 mb-6 font-bold">Este curso é para atletas que:</p>
+        <ul class="space-y-4 mb-10">
+            <li class="group/item flex items-start gap-3 text-sm text-gray-700 cursor-default hover:text-[#1a2533] transition-colors">
+                <i data-lucide="check" class="w-4 h-4 text-brand-green mt-1 flex-shrink-0 transition-transform duration-300 group-hover/item:scale-125"></i> Querem entender melhor o jogo e tomar decisões mais inteligentes
+            </li>
+            <li class="group/item flex items-start gap-3 text-sm text-gray-700 cursor-default hover:text-[#1a2533] transition-colors">
+                <i data-lucide="check" class="w-4 h-4 text-brand-green mt-1 flex-shrink-0 transition-transform duration-300 group-hover/item:scale-125"></i> Sentem que treinam muito, mas não conseguem evoluir no mesmo ritmo
+            </li>
+            <li class="group/item flex items-start gap-3 text-sm text-gray-700 cursor-default hover:text-[#1a2533] transition-colors">
+                <i data-lucide="check" class="w-4 h-4 text-brand-green mt-1 flex-shrink-0 transition-transform duration-300 group-hover/item:scale-125"></i> Querem participar mais das jogadas durante a partida
+            </li>
+            <li class="group/item flex items-start gap-3 text-sm text-gray-700 cursor-default hover:text-[#1a2533] transition-colors">
+                <i data-lucide="check" class="w-4 h-4 text-brand-green mt-1 flex-shrink-0 transition-transform duration-300 group-hover/item:scale-125"></i> Querem deixar de ser apenas mais um jogador no time
+            </li>
+            <li class="group/item flex items-start gap-3 text-sm text-gray-700 cursor-default hover:text-[#1a2533] transition-colors">
+                <i data-lucide="check" class="w-4 h-4 text-brand-green mt-1 flex-shrink-0 transition-transform duration-300 group-hover/item:scale-125"></i> Querem jogar com mais confiança e clareza nas decisões
+            </li>
+        </ul>
+        <p class="text-brand-green font-bold text-sm italic text-center">"Se você quer evoluir de verdade, <br>este curso foi feito para você"</p>
+    </div>
+
+    <div class="bg-gray-50 p-10 md:p-14 group/card2">
+        <h3 class="flex items-center gap-3 text-2xl font-black text-dark-navy font-heading uppercase mb-8">
+            <div class="bg-red-500 text-white p-2 rounded transition-transform duration-300 group-hover/card2:scale-110">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </div>
+            PARA QUEM NÃO É
+        </h3>
+        <p class="text-sm text-gray-500 mb-6 font-bold">Este curso NÃO é para atletas que:</p>
+        <ul class="space-y-4 mb-10">
+            <li class="group/item flex items-start gap-3 text-sm text-gray-500 cursor-default hover:text-[#1a2533] transition-colors">
+                <i data-lucide="x" class="w-4 h-4 text-red-400 mt-1 flex-shrink-0 transition-all duration-300 group-hover/item:scale-125"></i> Acreditam que futebol é apenas correr e ter técnica
+            </li>
+            <li class="group/item flex items-start gap-3 text-sm text-gray-500 cursor-default hover:text-[#1a2533] transition-colors">
+                <i data-lucide="x" class="w-4 h-4 text-red-400 mt-1 flex-shrink-0 transition-all duration-300 group-hover/item:scale-125"></i> Não têm interesse em pensar o jogo
+            </li>
+            <li class="group/item flex items-start gap-3 text-sm text-gray-500 cursor-default hover:text-[#1a2533] transition-colors">
+                <i data-lucide="x" class="w-4 h-4 text-red-400 mt-1 flex-shrink-0 transition-all duration-300 group-hover/item:scale-125"></i> Não querem analisar e melhorar suas decisões
+            </li>
+            <li class="group/item flex items-start gap-3 text-sm text-gray-500 cursor-default hover:text-[#1a2533] transition-colors">
+                <i data-lucide="x" class="w-4 h-4 text-red-400 mt-1 flex-shrink-0 transition-all duration-300 group-hover/item:scale-125"></i> Procuram apenas mais um curso para assistir e esquecer
+            </li>
+            <li class="group/item flex items-start gap-3 text-sm text-gray-500 cursor-default hover:text-[#1a2533] transition-colors">
+                <i data-lucide="x" class="w-4 h-4 text-red-400 mt-1 flex-shrink-0 transition-all duration-300 group-hover/item:scale-125"></i> Não estão comprometidos em evoluir dentro de campo
+            </li>
+        </ul>
+    </div>
+
+</div>
+            
+            <div class="mt-12 text-center max-w-4xl mx-auto premium-reveal delay-200">
+                <p class="text-xl md:text-2xl font-bold text-dark-navy font-heading leading-relaxed">
+                    O IQ TÁTICO é para quem quer entender o jogo. Não apenas jogar<br>
+                    <span class="text-brand-green italic mt-4 block text-lg md:text-xl">O jogo recompensa quem se dedica a entendê-lo. E quando você entende o jogo,<br> ele fica muito mais simples de jogar</span>
+                </p>
+
+                <div class="mt-10 premium-reveal delay-300">
+                    <a href="#oferta" class="inline-block bg-brand-green text-white px-10 py-5 rounded-lg font-heading font-extrabold text-sm shadow-glow uppercase tracking-widest transform hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(38,166,154,0.4)] transition-all duration-300 btn-shine">
+                        O CURSO É PARA MIM
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+   
+    <section class="py-24 bg-white px-4">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16 premium-reveal">
+                <h2 class="text-3xl md:text-4xl font-black text-dark-navy font-heading uppercase mb-4">
+    Atletas que começaram a <br><span class="text-brand-green">enxergar o jogo</span> de outra forma
+</h2>
+                <p class="text-gray-500 text-lg">
+                    Jogadores que passaram a entender melhor o que acontece dentro de campo
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+           
+                <div class="bg-gray-50 p-8 rounded-2xl border-2 border-brand-green/80 shadow-sm card-premium relative premium-reveal">
+                    <i data-lucide="quote" class="absolute top-6 right-6 text-brand-green opacity-40 w-12 h-12 transition-transform hover:scale-110"></i>
+                    <p class="text-gray-600 text-sm mb-8 leading-relaxed relative z-10 italic">
+                        "Depois do curso comecei a perceber coisas no jogo que antes eu simplesmente não via. Hoje consigo decidir muito mais rápido dentro de campo"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="imagens/at1.png" alt="Pedro M." class="w-12 h-12 rounded-full object-cover bg-gray-200">
+                        <div>
+                            <p class="font-bold text-dark-navy text-sm">Pedro M.</p>
+                            <p class="text-xs text-brand-green font-bold">16 anos — Meia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-2xl border-2 border-brand-green/80 shadow-sm card-premium relative premium-reveal delay-100">
+                    <i data-lucide="quote" class="absolute top-6 right-6 text-brand-green opacity-40 w-12 h-12 transition-transform hover:scale-110"></i>
+                    <p class="text-gray-600 text-sm mb-8 leading-relaxed relative z-10 italic">
+                        "Sempre treinei muito, mas sentia que meu jogo não evoluía no mesmo ritmo. O curso me ajudou a entender o que eu precisava melhorar"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="imagens/at2.png" alt="Lucas R." class="w-12 h-12 rounded-full object-cover bg-gray-200">
+                        <div>
+                            <p class="font-bold text-dark-navy text-sm">Lucas R.</p>
+                            <p class="text-xs text-brand-green font-bold">18 anos — Lateral</p>
+                        </div>
+                    </div>
+                </div>
+
+          
+                <div class="bg-gray-50 p-8 rounded-2xl border-2 border-brand-green/80 shadow-sm card-premium relative premium-reveal delay-200">
+                    <i data-lucide="quote" class="absolute top-6 right-6 text-brand-green opacity-40 w-12 h-12 transition-transform hover:scale-110"></i>
+                    <p class="text-gray-600 text-sm mb-8 leading-relaxed relative z-10 italic">
+                        "Passei a participar muito mais do jogo. Antes ficava perdido em algumas situações e agora consigo ler melhor o que está acontecendo"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="imagens/at3.png" alt="Matheus S." class="w-12 h-12 rounded-full object-cover bg-gray-200">
+                        <div>
+                            <p class="font-bold text-dark-navy text-sm">Matheus S.</p>
+                            <p class="text-xs text-brand-green font-bold">17 anos — Atacante</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section class="py-24 bg-gray-50 px-4 border-t border-gray-200">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16 premium-reveal">
+                <h2 class="text-3xl font-black text-dark-navy font-heading uppercase mb-4">
+                    Criado por profissionais que <span class="text-brand-green">vivem o jogo</span> todos os dias
+                </h2>
+                <p class="text-gray-600 max-w-5xl mx-auto leading-relaxed">
+                    O <span class="text-brand-green">IQ TÁTICO</span> foi desenvolvido por profissionais que trabalham diretamente com o 
+                    desenvolvimento de atletas dentro do futebol. A metodologia reúne conceitos utilizados no jogo de 
+                    alto nível e transforma esse conhecimento em aprendizado claro e aplicável
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-20">
+               
+                <div class="bg-white rounded-xl p-8 flex flex-col md:flex-row items-center md:items-start gap-6 shadow-sm border border-gray-100 card-premium premium-reveal">
+                    <img src="imagens/guilherme.png" alt="Guilherme" class="w-24 h-24 rounded-full object-cover shadow-md transform hover:scale-110 transition duration-500">
+                    <div class="text-center md:text-left">
+                        <h4 class="font-bold text-dark-navy text-lg uppercase font-heading">Guilherme Ximenez</h4>
+                        <p class="text-brand-green text-xs font-bold uppercase tracking-widest mb-3">Analista de mercado do Palmeiras</p>
+                        <p class="text-gray-500 text-xs leading-relaxed">Com anos de experiência em categorias de base de clubes de série A, desenvolveu metodologias
+                             de análise focadas exclusivamente na tomada de decisão do atleta jovem</p>
+                    </div>
+                </div>
+
+              
+                <div class="bg-white rounded-xl p-8 flex flex-col md:flex-row items-center md:items-start gap-6 shadow-sm border border-gray-100 card-premium premium-reveal delay-100">
+                    <img src="imagens/joao.png" alt="Belo" class="w-24 h-24 rounded-full object-cover shadow-md transform hover:scale-110 transition duration-500">
+                    <div class="text-center md:text-left">
+                        <h4 class="font-bold text-dark-navy text-lg uppercase font-heading">João Pedro Sartori</h4>
+                        <p class="text-brand-green text-xs font-bold uppercase tracking-widest mb-3">Analista de desempenho do Vila Nova</p>
+                        <p class="text-gray-500 text-xs leading-relaxed">Especialista em desenvolvimento individual,
+                             traduz a complexidade do futebol moderno em instruções diretas e fáceis de aplicar em campo, independente da posição</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center premium-reveal">
+    <div class="bg-dark-navy inline-block px-16 py-10 rounded-2xl shadow-xl max-w-3xl mx-auto">
+        <p class="text-lg md:text-xl font-black text-white font-heading uppercase whitespace-nowrap">
+            O IQ TÁTICO nasceu da prática
+        </p>
+        <div class="w-16 h-1 bg-brand-green mx-auto my-4 rounded-full"></div>
+        <p class="text-lg md:text-xl font-black text-brand-green font-heading uppercase whitespace-nowrap">
+            Do que realmente acontece dentro do campo
+        </p>
+    </div>
+</div>
+        </div>
+    </section>
+
+   
+    <section id="oferta" class="py-24 bg-dark-navy px-4 relative overflow-hidden">
+       
+        <div class="absolute top-[-10%] right-[-5%] w-96 h-96 bg-brand-green/10 rounded-full blur-3xl pointer-events-none animate-float"></div>
+        
+        <div class="container mx-auto max-w-6xl relative z-10">
+            <div class="text-center mb-16 premium-reveal">
+                <h2 class="text-3xl md:text-5xl font-black text-white font-heading uppercase mb-6 leading-tight">
+                    Comece agora a desenvolver<br>sua <span class="text-brand-green">inteligência de jogo</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-1xl mx-auto">
+                    O curso que ensina atletas a entender o jogo e tomar decisões melhores dentro de campo
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8 items-stretch">
+               
+                <div class="lg:w-7/12 space-y-8 premium-reveal delay-100">
+                 
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-colors duration-500">
+                        <h3 class="text-xl font-black text-white uppercase font-heading mb-6 flex items-center gap-3">
+                            <i data-lucide="package" class="text-brand-green"></i> Curso IQ Tático
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3 text-gray-300">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-green flex-shrink-0"></i> 8 módulos completos sobre inteligência de jogo
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-300">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-green flex-shrink-0"></i> 40+ aulas com conceitos aplicáveis em campo
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-300">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-green flex-shrink-0"></i> Explicações com prancheta tática e exemplos práticos
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-300">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-green flex-shrink-0"></i> Conteúdo pensado para qualquer posição em campo
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-300">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-green flex-shrink-0"></i> Acesso imediato à plataforma
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-brand-green/20 to-transparent border border-brand-green/30 rounded-2xl p-8 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 bg-brand-green text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg uppercase tracking-widest transition-transform group-hover:scale-110 origin-top-right">Bônus Especial</div>
+                        <h3 class="text-xl font-black text-brand-green uppercase font-heading mb-2">
+                            Guia de Autoanálise do Atleta
+                        </h3>
+                        <p class="text-sm text-gray-400 mb-6">Você também recebe orientações práticas para:</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-2 text-sm text-gray-300">
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-brand-green mt-0.5"></i> Analisar seu próprio jogo
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-gray-300">
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-brand-green mt-0.5"></i> Identificar pontos de melhoria
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-gray-300">
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-brand-green mt-0.5"></i> Aplicar os conceitos do curso nos treinos e partidas
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+              
+                <div class="lg:w-5/12 premium-reveal delay-200">
+                    <div class="bg-white rounded-2xl p-8 text-center shadow-2xl relative h-full flex flex-col justify-between transform hover:scale-[1.01] transition-transform duration-500">
+                        
+                        <div>
+                            <div class="bg-gray-100 rounded-lg p-4 mb-8 text-left">
+                                <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Como funciona o acesso</p>
+                                <ul class="space-y-2 text-sm text-gray-700">
+                                    <li class="flex items-center gap-2"><i data-lucide="unlock" class="w-4 h-4 text-brand-green"></i> Acesso imediato após a compra</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="monitor-play" class="w-4 h-4 text-brand-green"></i> Curso 100% online</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-brand-green"></i> Assista no seu ritmo</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="smartphone" class="w-4 h-4 text-brand-green"></i> Celular, tablet ou PC</li>
+                                </ul>
+                            </div>
+
+                            <div class="mb-2">
+                                <p class="text-dark-navy text-sm font-bold uppercase tracking-widest">Acesso ao IQ TÁTICO</p>
+                                <p class="text-gray-400 text-sm font-medium line-through mt-2">De R$297</p>
+                                <div class="text-5xl font-black text-brand-green font-heading my-1">
+                                    <span class="text-2xl text-gray-600 align-top">R$</span>197<span class="text-xl text-gray-600">,00</span>
+                                </div>
+                                <p class="text-gray-600 text-sm font-bold">ou 12x de R$19,70</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-8">
+                            <p class="text-xs text-gray-500 font-bold mb-4 uppercase tracking-wider bg-yellow-100 text-yellow-800 py-1.5 rounded">Entender o jogo pode mudar completamente<br> a forma como você joga</p>
+                            
+                            <button class="w-full bg-brand-green text-white font-black py-5 rounded-xl uppercase tracking-widest hover:bg-emerald-600 transition duration-300 text-lg shadow-lg hover:shadow-glow btn-shine">
+                                COMEÇAR MINHA EVOLUÇÃO
+                            </button>
+                            
+                            <div class="flex items-center justify-center gap-2 mt-6 text-gray-500">
+                               <i data-lucide="shield-check" class="w-5 h-5 text-brand-green"></i>
+                                <div class="text-left">
+                                    <p class="text-xs font-bold uppercase">Garantia de 7 dias</p>
+                                    <p class="text-[10px]">Assista e se não gostar, devolvemos 100% do seu dinheiro</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+        </div>
+    </section>
+
+
+    <footer class="bg-footer-navy py-12 px-4 text-white border-t border-gray-900">
+        <div class="container mx-auto text-center premium-reveal">
+            <img src="imagens/logo.png" alt="Mental.Gol Logo" class="h-12 mx-auto mb-4 object-contain">
+            <p class="text-gray-600 text-xs uppercase tracking-widest mb-8">Inteligência Tática para a Elite do Futuro.</p>
+            
+            <div class="flex flex-wrap justify-center gap-6 mb-8 font-heading font-bold text-xs tracking-widest text-gray-400">
+                <a href="index.html" class="hover:text-brand-green transition-colors">HOME</a>
+                <a href="iq_tatico.html" class="hover:text-brand-green transition-colors">IQ TÁTICO</a>
+                <a href="dvd_highlights.html" class="hover:text-brand-green transition-colors">DVD/HIGHLIGHTS</a>
+                <a href="consultoria.html" class="hover:text-brand-green transition-colors">CONSULTORIA</a>
+            </div>
+
+            <div class="flex justify-center gap-6 mb-8">
+                <!-- SVG Ícone do Instagram -->
+                <a href="https://www.instagram.com/mental.gol/" target="_blank" class="text-gray-500 hover:text-brand-green hover:-translate-y-1 transition-all duration-300">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+                
+                <!-- SVG Ícone do Facebook -->
+                <!--<a href="https://www.facebook.com/p/Mental-Gol-100090556205946/" target="_blank" class="text-gray-500 hover:text-brand-green hover:-translate-y-1 transition-all duration-300">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                </a>
+                -->
+
+                
+                <!-- SVG Ícone de Email -->
+                <!--<a href="mailto:mentalgolanalise@gmail.com" target="_blank" class="text-gray-500 hover:text-brand-green hover:-translate-y-1 transition-all duration-300">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                </a>
+-->
+
+                <!-- SVG Ícone do WhatsApp -->
+                <a href="#" target="_blank" class="text-gray-500 hover:text-brand-green hover:-translate-y-1 transition-all duration-300">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path>
+                        <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"></path>
+                    </svg>
+                </a>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-800/50 flex flex-col md:flex-row items-center justify-center gap-2 text-xs text-gray-400 uppercase tracking-widest text-center">
+               
+                <p>&copy; 2026 Mental.Gol &bull; Todos os direitos reservados &bull;</p>
+                
+                <div class="flex items-center gap-2">
+                    <span>Desenvolvido por Mythros Digital</span>
+                   
+                    <a href="https://mythrosdigital.com/" target="_blank" class="transition-all duration-500 ease-out transform hover:-translate-y-1 hover:scale-110 hover:opacity-75">
+                        <img src="imagens/logo_mythros.png" alt="Mythros Digital" class="h-10 object-contain">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <a href="https://wa.me/5511999999999?" class="whatsapp-link" target="_blank">
+        
+       
+        <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+        </svg>
+
+        <span class="status-tooltip">Online Agora</span>
+    </a>
+
+    <script>
+       
+        lucide.createIcons();
+
+       
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.premium-reveal').forEach((element) => {
+            observer.observe(element);
+        });
+
+    
+        function updateNavbar() {
+            const navbar = document.getElementById("navbar");
+            if (window.scrollY > 50) {
+                navbar.classList.add("shadow-md", "py-2");
+                navbar.classList.remove("py-4");
+            } else {
+                navbar.classList.remove("shadow-md", "py-2");
+                navbar.classList.add("py-4");
+            }
+        }
+
+        window.addEventListener("scroll", updateNavbar);
+        updateNavbar();
+    </script>
+</body>
+</html>

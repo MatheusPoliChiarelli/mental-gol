@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental.Gol - Evolução Constante</title>
+    <link rel="icon" type="image/png" href="imagens/logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        html { 
+             scroll-behavior: smooth; 
+             scroll-padding-top: 1rem; /* Compensa a altura do menu fixo */
+        }
+    body { 
+        font-family: 'Inter', sans-serif; 
+        }
+        h1, h2, h3, h4, h5, .font-heading { font-family: 'Montserrat', sans-serif; }
+        
+        
+        .text-brand-green { color: #26a69a; }
+        .bg-brand-green { background-color: #26a69a; }
+        .border-brand-green { border-color: #26a69a; }
+        .bg-dark-navy { background-color: #1a2533; }
+        .text-dark-navy { color: #1a2533; }
+        .bg-footer-navy { background-color: #0d151f; }
+        
+        
+        .hover\:bg-brand-green:hover { background-color: #26a69a !important; }
+        .hover\:text-brand-green:hover { color: #26a69a !important; }
+        .hover\:border-brand-green:hover { border-color: #26a69a !important; }
+        .hover\:bg-dark-navy:hover { background-color: #1a2533 !important; }
+        .hover\:text-dark-navy:hover { color: #1a2533 !important; }
+        .hover\:border-dark-navy:hover { border-color: #1a2533 !important; }
+        
+        .shadow-glow { box-shadow: 0 0 40px rgba(38, 166, 154, 0.4); }
+        
+        
+        .premium-reveal {
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            filter: blur(8px);
+            transition: all 1.8s cubic-bezier(0.25, 1, 0.3, 1);
+        }
+        .premium-reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+        .delay-100 { transition-delay: 100ms; } 
+        .delay-200 { transition-delay: 200ms; }
+
+      
+        .btn-shine { position: relative; overflow: hidden; }
+        .btn-shine::after {
+            content: ''; position: absolute; top: -50%; left: -60%; width: 20%; height: 200%; opacity: 0; transform: rotate(30deg);
+            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 100%);
+        }
+        .btn-shine:hover::after { opacity: 1; left: 130%; transition: left 1.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease-out; }
+
+
+        
+        .btn-shine-brand { position: relative; overflow: hidden; }
+        .btn-shine-brand::after {
+            content: ''; position: absolute; top: -50%; left: -60%; width: 20%; height: 200%; opacity: 0; transform: rotate(30deg);
+            /* Configurado com o verde #26A69A (rgb: 38, 166, 154) com opacidade */
+            background: linear-gradient(to right, rgba(38, 166, 154, 0) 0%, rgba(38, 166, 154, 0.5) 50%, rgba(38, 166, 154, 0) 100%);
+        }
+        .btn-shine-brand:hover::after { opacity: 1; left: 130%; transition: left 1.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease-out; }
+
+
+        
+        .card-wrapper {
+            position: relative;
+            border-radius: 1rem; 
+            padding: 5px; 
+            background-color: #f3f4f6; 
+            overflow: hidden;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 250%; 
+            height: 250%;
+           
+            background: conic-gradient(from 0deg, transparent 80%, #26a69a 100%);
+            animation: spin-light 4s linear infinite;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            z-index: -1;
+        }
+        .card-wrapper:hover::before {
+            opacity: 1;
+        }
+        .card-content {
+            background-color: #ffffff;
+            border-radius: 0.875rem; 
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+        }
+
+
+        
+        .card-wrapper-white {
+            position: relative;
+            z-index: 1;
+        }
+        .card-glow-white {
+            position: absolute;
+            inset: 0;
+            border-radius: 5px; 
+            background-color: rgba(255, 255, 255, 0.08); 
+            overflow: hidden;
+            z-index: 0;
+        }
+        .card-glow-white::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 250%;
+            height: 250%;
+            background: conic-gradient(from 0deg, transparent 70%, #ffffff 100%);
+            animation: spin-light 4s linear infinite;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        .card-wrapper-white:hover .card-glow-white::before {
+            opacity: 1;
+        }
+
+
+        
+        .cursor-digitando::after {
+            content: '|';
+            animation: piscar-cursor 0.8s infinite;
+            color: #ffffff;
+            margin-left: 4px;
+        }
+
+
+
+
+
+        
+
+        /* BOTÃO FLUTUANTE WHATSAPP */
+        .whatsapp-link {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            
+           
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: #fff;
+            
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            
+            
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            
+            
+            z-index: 99999;
+            
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        }
+
+       
+        .whatsapp-link svg {
+            width: 35px;
+            height: 35px;
+            position: relative;
+            z-index: 2; 
+        }
+
+        
+        .whatsapp-link::before,
+        .whatsapp-link::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #25d366;
+            opacity: 0.5;
+            z-index: 1;
+            
+            animation: pulse-wave 2s infinite;
+        }
+
+        .whatsapp-link::after {
+            animation-delay: 1s; 
+        }
+
+        @keyframes pulse-wave {
+            0% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            100% {
+                transform: scale(1.6); 
+                opacity: 0; 
+            }
+        }
+
+       
+        .status-tooltip {
+            position: absolute;
+            right: 80px; 
+            top: 50%;
+            transform: translateY(-50%) translateX(10px);
+            
+            background: rgba(10, 20, 35, 0.9); 
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(37, 211, 102, 0.3); 
+            
+            padding: 8px 15px;
+            border-radius: 6px;
+            
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        
+        .status-tooltip::after {
+            content: '';
+            position: absolute;
+            right: -5px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-left: 6px solid rgba(10, 20, 35, 0.9);
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+        }
+
+     
+        .whatsapp-link:hover {
+            transform: translateY(-5px) scale(1.05); 
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-link:hover .status-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(-50%) translateX(0);
+        }
+
+        
+        .whatsapp-link:hover::before,
+        .whatsapp-link:hover::after {
+            animation: none;
+            transform: scale(1);
+            opacity: 0;
+        }
+
+
+
+
+
+
+        @keyframes piscar-cursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+
+
+        @keyframes spin-light {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+       
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-white text-gray-800 antialiased overflow-x-hidden">
+
+    
+    <header class="fixed top-0 w-full bg-white border-b border-gray-100 z-50 transition-all duration-500" id="navbar">
+        <nav class="container mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-2 hover:scale-105 transition-transform duration-500 cursor-pointer">
+                <img src="imagens/logo.png" alt="Mental.Gol Logo" class="h-10 md:h-12 object-contain">
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8 font-heading font-bold text-xs tracking-widest text-gray-600">
+                <a href="#hero" class="text-brand-green">HOME</a>
+                <a href="iq_tatico.html" class="hover:text-brand-green transition-colors duration-300">IQ TÁTICO</a>
+                <a href="dvd_highlights.html" class="hover:text-brand-green transition-colors duration-300">DVD/HIGHLIGHTS</a>
+                <a href="consultoria.html" class="hover:text-brand-green transition-colors duration-300">CONSULTORIA</a>
+            </div>
+
+            <a href="https://wa.me/5511999999999" target="_blank" class="bg-white border border-brand-green text-brand-green px-6 py-1.5 rounded text-xs font-bold tracking-widest hover:bg-brand-green hover:text-white font-heading btn-shine transition-all duration-300 transform hover:scale-105">FALE CONOSCO</a>
+        </nav>
+    </header>
+
+    
+    <section id="hero" class="pt-32 pb-20 px-4 min-h-[90vh] flex flex-col justify-center relative overflow-hidden">
+        <!-- Fundo subtil de luxo opcional -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand-green/5 rounded-full blur-3xl pointer-events-none -z-10 translate-x-1/3 -translate-y-1/4"></div>
+
+        <div class="container mx-auto max-w-6xl flex flex-col lg:flex-row items-center gap-12 relative z-10">
+            <div class="lg:w-1/2 space-y-6 premium-reveal">
+                <span class="text-brand-green font-bold tracking-widest text-xs uppercase block mb-2">Evolução Constante</span>
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-black leading-snug text-dark-navy font-heading uppercase tracking-wide">
+    FUTEBOL É JOGADO COM OS PÉS,<br>
+    <span class="text-brand-green">MAS É DECIDIDO PELA MENTE</span>
+</h1>
+                <p class="text-gray-500 max-w-lg leading-relaxed text-sm md:text-base font-medium">
+                    A MENTAL.GOL nasce da convicção de que entender o jogo é o que separa bons jogadores de atletas de alto nível. Nossa missão é desenvolver jogadores inteligentes, capazes de ler o jogo, decidir melhor e evoluir constantemente.
+                </p>
+                <div class="pt-4">
+                    <a href="#produtos" class="inline-block bg-brand-green text-white px-8 py-4 rounded-lg font-heading font-bold text-sm hover:opacity-90 shadow-glow uppercase btn-shine transition-all duration-300 transform hover:scale-105">
+                        COMEÇAR MINHA EVOLUÇÃO
+                    </a>
+                </div>
+            </div>
+            
+            <div class="lg:w-1/2 w-full premium-reveal delay-100">
+                <div class="rounded-2xl overflow-hidden shadow-2xl animate-float border-4 border-white">
+    <img src="imagens/hero-atleta.jpg" alt="Jogador de Futebol" class="w-full h-[320px] md:h-[400px] lg:h-[580px] object-cover object-top">
+</div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="py-24 bg-dark-navy px-4 text-white">
+        <div class="container mx-auto max-w-6xl flex flex-col lg:flex-row items-center gap-16">
+            <!-- Coluna dos Números -->
+            <div class="lg:w-1/2 w-full space-y-12 premium-reveal">
+                <div class="flex flex-col items-start gap-2 group">
+                    <span class="text-brand-green text-6xl md:text-7xl font-black font-heading leading-none group-hover:scale-105 transition-transform origin-left block">&lt; 1%</span>
+                                        <p class="text-gray-400 text-sm leading-relaxed max-w-sm mt-2">Chegam ao futebol profissional</p>
+                </div>
+                
+                <div class="flex flex-col items-start gap-2 group">
+                    <span class="text-red-500 text-6xl md:text-5xl font-black font-heading leading-none group-hover:scale-105 transition-transform origin-left block">A MAIORIA</span>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm mt-2">É reprovada em testes por falta de leitura tática <br>ou mau preparo psicológico, não por técnica</p>
+                </div>
+                
+                <div class="flex flex-col items-start gap-2 group">
+                    <span class="text-brand-green text-6xl md:text-5xl font-black font-heading leading-none group-hover:scale-105 transition-transform origin-left block">POUCOS SEGUNDOS</span>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm mt-2">É o tempo que um olheiro leva para descartar <br>um vídeo de highlight mal editado</p>
+                </div>
+            </div>
+
+            
+            <div class="lg:w-1/2 w-full premium-reveal delay-200 card-wrapper-white transform hover:-translate-y-2 transition-transform duration-500">
+                
+                <div class="card-glow-white"></div>
+                
+                <div class="bg-[#1f2c3d] rounded-xl p-10 md:p-12 shadow-2xl relative z-10 m-[4px]">
+                    
+                    <div class="absolute -top-4 left-8 bg-brand-green text-white px-4 py-1.5 rounded text-[10px] font-bold font-heading uppercase tracking-widest shadow-lg">
+                        Começar Evolução
+                    </div>
+                    
+                    <h3 class="text-3xl md:text-4xl font-black text-white font-heading uppercase leading-tight mb-6 mt-4">
+                        O talento te leva aos testes, a <br><span class="text-brand-green">evolução do seu jogo</span> te mantém no clube
+                    </h3>
+                    
+                    <p class="text-gray-400 text-sm leading-relaxed mb-10">
+                        Na Mental.Gol, entregamos o conhecimento tático que os clubes de elite exigem, mas não têm tempo de ensinar
+                    </p>
+                    
+                    <a onclick="var el = document.getElementById('metodos'); window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 100, behavior: 'smooth'}); return false;" class="inline-block text-brand-green font-bold font-heading uppercase tracking-widest text-sm hover:text-white transition-colors duration-300 cursor-pointer">
+    CONHEÇA NOSSO MÉTODO <i data-lucide="arrow-right" class="inline w-4 h-4 ml-1"></i>
+</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<section class="py-24 px-4 bg-white border-b border-gray-100">
+    <div class="container mx-auto max-w-2xl text-center premium-reveal">
+        <h2 class="text-3xl md:text-4xl font-black text-dark-navy font-heading uppercase mb-4">POR ONDE COMEÇAR?</h2>
+        <p class="text-gray-500 mb-12">O passo mais importante é identificar onde está a maior falha do atleta hoje</p>
+        
+        <div class="flex flex-col items-center gap-4">
+            <a href="iq_tatico.html" class="w-full bg-brand-green text-white px-8 py-4 rounded-lg font-heading font-bold text-sm uppercase tracking-widest shadow-glow hover:opacity-90 btn-shine transition-all duration-300 transform hover:scale-105">
+                EU PRECISO ENTENDER MELHOR O JOGO
+            </a>
+            <a href="dvd_highlights.html" class="w-full bg-white border-2 border-brand-green text-brand-green px-8 py-4 rounded-lg font-heading font-bold text-sm uppercase tracking-widest btn-shine-brand transition-all duration-300 transform hover:scale-105">
+                EU PRECISO MOSTRAR MEU JOGO
+            </a>
+            <a href="consultoria.html" class="w-full bg-dark-navy text-white px-8 py-4 rounded-lg font-heading font-bold text-sm uppercase tracking-widest hover:opacity-90 btn-shine transition-all duration-300 transform hover:scale-105">
+                QUERO EVOLUIR MEU JOGO DE MANEIRA INDIVIDUALIZADA
+            </a>
+        </div>
+    </div>
+</section>
+
+
+
+  <section id="produtos" class="py-24 px-4 bg-gray-50">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16 premium-reveal">
+                <span class="text-brand-green font-heading font-bold text-xs tracking-[0.3em] uppercase block mb-2">O Ecossistema</span>
+                <h2 class="text-4xl md:text-5xl font-black text-dark-navy font-heading uppercase">NOSSOS PRODUTOS</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-wrapper p-[7px] bg-gray-300 shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 premium-reveal">
+                    <div class="card-content">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600" alt="Cursos" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow text-center">
+                            <h3 class="text-2xl font-black text-dark-navy mb-4 font-heading">Cursos</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed mb-8 flex-grow">
+                                Aprenda os comportamentos que todo jogador precisa dominar para interpretar o jogo e tomar melhores decisões
+                            </p>
+                            <a href="iq_tatico.html" class="block w-full bg-brand-green text-white py-3 rounded-lg font-heading font-bold text-xs uppercase tracking-widest hover:opacity-90 transition-all duration-300 transform hover:scale-105 btn-shine">VER CURSOS</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-wrapper p-[7px] bg-gray-300 shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 premium-reveal delay-100">
+                    <div class="card-content">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=600" alt="Highlights Pro" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow text-center">
+                            <h3 class="text-2xl font-black text-dark-navy mb-4 font-heading">Highlights Pro</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed mb-8 flex-grow">
+                                Seu vídeo é o seu currículo. Construímos um perfil técnico e tático profissional para impressionar olheiros
+                            </p>
+                            <a href="dvd_highlights.html" class="block w-full bg-brand-green text-white py-3 rounded-lg font-heading font-bold text-xs uppercase tracking-widest hover:opacity-90 transition-all duration-300 transform hover:scale-105 btn-shine">VER PLANOS</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-wrapper p-[7px] bg-gray-300 shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 premium-reveal delay-200">
+                    <div class="card-content">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&q=80&w=600" alt="Consultoria" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow text-center">
+                            <h3 class="text-2xl font-black text-dark-navy mb-4 font-heading">Consultoria</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed mb-8 flex-grow">
+                                Mentoria individual de elite. Análise profunda dos seus jogos e reuniões personalizadas para acelerar a sua evolução
+                            </p>
+                            <a href="consultoria.html" class="block w-full bg-brand-green text-white py-3 rounded-lg font-heading font-bold text-xs uppercase tracking-widest hover:opacity-90 transition-all duration-300 transform hover:scale-105 btn-shine">VER CONSULTORIAS</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+   
+    <section id="metodos" class="py-24 px-4 bg-dark-navy text-white text-center">
+        <div class="container mx-auto max-w-5xl premium-reveal">
+            <h2 class="text-3xl md:text-4xl font-black font-heading uppercase mb-6">NOSSA METODOLOGIA</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-16 text-sm leading-relaxed">
+                Trabalhamos com uma linha pedagógica sólida, baseada na descoberta guiada, estimulando o atleta a pensar, refletir e agir com consciência dentro de campo
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-transparent border-2 border-white/20 rounded-2xl p-10 hover:bg-white/5 transition-all duration-500 transform hover:-translate-y-2 hover:scale-[1.02] hover:shadow-2xl">
+                    <i data-lucide="brain" class="w-12 h-12 text-brand-green mx-auto mb-6"></i>
+                    <h3 class="text-xl font-black font-heading uppercase mb-4">Descoberta Guiada</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Não te damos apenas as respostas, te ensinamos a fazer as perguntas certas. Através da descoberta guiada, colocamos você como protagonista. Você aprende a ler os gatilhos do campo para que, na hora do jogo, a decisão seja natural e consciente, não mecânica
+                    </p>
+                </div>
+
+                <div class="bg-transparent border-2 border-white/20 rounded-2xl p-10 hover:bg-white/5 transition-all duration-500 transform hover:-translate-y-2 hover:scale-[1.02] hover:shadow-2xl">
+                    <i data-lucide="shield-check" class="w-12 h-12 text-brand-green mx-auto mb-6"></i>
+                    <h3 class="text-xl font-black font-heading uppercase mb-4">Credibilidade</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Você vai aprender com quem está no campo de batalha. Trabalhamos diretamente com profissionais que atuam em grandes clubes do futebol brasileiro.
+Unimos a experiência prática do alto rendimento com o conhecimento científico que sustenta o futebol atual
+
+                    </p>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="py-24 px-4 bg-brand-green text-white text-center">
+        <div class="container mx-auto max-w-4xl premium-reveal">
+            <i data-lucide="quote" class="w-16 h-16 mx-auto mb-8 opacity-40 fill-white"></i>
+            
+            <h2 id="texto-digitado" class="text-3xl md:text-5xl font-black font-heading uppercase leading-tight mb-8">
+    </h2>
+            
+            <div class="w-20 h-1 bg-white mx-auto mb-8 rounded-full"></div>
+            
+            <p class="text-white/90 text-sm md:text-base leading-relaxed max-w-4xl mx-auto mb-16 font-medium">
+    A Mental.Gol nasceu para ajudar atletas a entenderem o que os separa do futebol de elite.<br class="hidden md:block">
+    Não vendemos promessas. Entregamos clareza sobre o jogo e as ferramentas para evoluir dentro dele
+</p>
+            <span class="font-heading font-black text-2xl md:text-4xl uppercase tracking-widest text-white">
+    +<span id="contador-atletas">0</span> ATLETAS ATENDIDOS
+</span>
+        </div>
+    </section>
+
+
+    <section class="py-24 px-4 bg-white">
+        <div class="container mx-auto max-w-5xl">
+            <div class="text-center mb-16 premium-reveal">
+                <span class="text-brand-green font-bold text-xs uppercase tracking-widest mb-2 block">Resultados Reais</span>
+                <h2 class="text-3xl md:text-4xl font-black text-dark-navy font-heading uppercase">O QUE DIZEM NOSSOS ATLETAS</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                
+                <div class="premium-reveal">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border-l-4 border-brand-green border-y border-r border-gray-300 hover:shadow-lg transition relative h-full">
+                        <i data-lucide="quote" class="absolute top-6 right-6 text-brand-green w-10 h-10 fill-current"></i>
+                        <div class="flex text-brand-green mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-8 leading-relaxed italic relative z-10 font-medium">
+                            "Sempre fui rápido, mas errava muito passe. O curso me ensinou a olhar antes de receber. Agora tenho muito mais tempo pra pensar"
+                        </p>
+                        <div class="flex items-center gap-4">
+                           <img src="imagens/atleta_sub15.png" alt="Gabriel M." class="w-12 h-12 rounded-full object-cover bg-gray-200">
+                            <div>
+                                <p class="font-bold text-dark-navy text-sm font-heading">Gabriel M.</p>
+                                <p class="text-xs text-gray-500">Atleta Sub-15</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="premium-reveal delay-100">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border-l-4 border-brand-green border-y border-r border-gray-300 hover:shadow-lg transition relative h-full">
+                        <i data-lucide="quote" class="absolute top-6 right-6 text-brand-green w-10 h-10 fill-current"></i>
+                        <div class="flex text-brand-green mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-8 leading-relaxed italic relative z-10 font-medium">
+                            "Meu filho parou de correr igual louco e começou a jogar bola. O treinador dele veio me perguntar o que tinha acontecido, porque a leitura de jogo dele mudou em 3 semanas"
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <img src="imagens/pai_atleta.png" alt="Ricardo S." class="w-12 h-12 rounded-full object-cover bg-gray-200">
+                            <div>
+                                <p class="font-bold text-dark-navy text-sm font-heading">Ricardo S.</p>
+                                <p class="text-xs text-gray-500">Pai de Atleta Sub-13</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center premium-reveal delay-200">
+    <p class="text-2xl md:text-3xl font-black text-dark-navy font-heading">
+        Você vai aprender com <span class="text-brand-green">profissionais</span> <br>que trabalham em grandes clubes
+    </p>
+</div>
+        </div>
+    </section>
+
+
+
+
+    <footer class="bg-footer-navy py-12 px-4 text-white border-t border-gray-900">
+        <div class="container mx-auto text-center premium-reveal">
+            <img src="imagens/logo.png" alt="Mental.Gol Logo" class="h-12 mx-auto mb-4 object-contain">
+            <p class="text-gray-600 text-xs uppercase tracking-widest mb-8">Inteligência Tática para a Elite do Futuro</p>
+            
+            <div class="flex flex-wrap justify-center gap-6 mb-8 font-heading font-bold text-xs tracking-widest text-gray-400">
+                <a href="index.html" class="hover:text-brand-green transition-colors">HOME</a>
+                <a href="iq_tatico.html" class="hover:text-brand-green transition-colors">IQ TÁTICO</a>
+                <a href="dvd_highlights.html" class="hover:text-brand-green transition-colors">DVD/HIGHLIGHTS</a>
+                <a href="consultoria.html" class="hover:text-brand-green transition-colors">CONSULTORIA</a>
+            </div>
+
+            <div class="flex justify-center gap-6 mb-8">
+                <!-- SVG Ícone do Instagram -->
+                <a href="https://www.instagram.com/mental.gol/" target="_blank" class="text-gray-500 hover:text-brand-green hover:-translate-y-1 transition-all duration-300">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+                
+                <!-- SVG Ícone do Facebook -->
+                <!--<a href="https://www.facebook.com/p/Mental-Gol-100090556205946/" target="_blank" class="text-gray-500 hover:text-brand-green hover:-translate-y-1 transition-all duration-300">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                </a>
+                -->
+                
+                <!--SVG Ícone de Email
+                <a href="mailto:mentalgolanalise@gmail.com" target="_blank" class="text-gray-500 hover:text-brand-green hover:-translate-y-1 transition-all duration-300">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                </a>
+                -->
+
+                <!-- SVG Ícone do WhatsApp  -->
+                <a href="#" target="_blank" class="text-gray-500 hover:text-brand-green hover:-translate-y-1 transition-all duration-300">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path>
+                        <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"></path>
+                    </svg>
+                </a>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-800/50 flex flex-col md:flex-row items-center justify-center gap-2 text-xs text-gray-400 uppercase tracking-widest text-center">
+                
+                <p>&copy; 2026 Mental.Gol &bull; Todos os direitos reservados &bull;</p>
+                
+                <div class="flex items-center gap-2">
+                    <span>Desenvolvido por Mythros Digital</span>
+                    
+                    <a href="https://mythrosdigital.com/" target="_blank" class="transition-all duration-500 ease-out transform hover:-translate-y-1 hover:scale-110 hover:opacity-75">
+                        <img src="imagens/logo_mythros.png" alt="Mythros Digital" class="h-10 object-contain">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+<!-- Botão WhatsApp Flutuante -->
+    <a href="https://wa.me/5511999999999?" class="whatsapp-link" target="_blank">
+        
+        
+        <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+        </svg>
+
+        <span class="status-tooltip">Online Agora</span>
+    </a>
+
+    <script>
+        lucide.createIcons();
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.premium-reveal').forEach((el) => observer.observe(el));
+        
+        window.addEventListener("scroll", () => {
+            const navbar = document.getElementById("navbar");
+            window.scrollY > 50 ? navbar.classList.add("shadow-md", "py-2") & navbar.classList.remove("py-4") 
+                                : navbar.classList.remove("shadow-md", "py-2") & navbar.classList.add("py-4");
+        });
+
+
+
+       
+        const elementoTexto = document.getElementById("texto-digitado");
+        
+        const fraseCompleto = '"Criamos o atleta que os clubes estão desesperados para encontrar"'; 
+        
+        const observerDigitacao = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    let index = 0;
+                    elementoTexto.classList.add("cursor-digitando");
+                    elementoTexto.innerHTML = "";
+
+                    function iniciarDigitacao() {
+                        if (index < fraseCompleto.length) {
+                            elementoTexto.innerHTML += fraseCompleto.charAt(index);
+                            index++;
+                            
+                            setTimeout(iniciarDigitacao, 50); 
+                        } else {
+                            
+                            setTimeout(() => {
+                                elementoTexto.classList.remove("cursor-digitando");
+                            }, 2000);
+                        }
+                    }
+                    
+                    iniciarDigitacao();//
+                    observerDigitacao.unobserve(entry.target);  
+                }
+            });
+        }, { threshold: 0.3 }); 
+
+        observerDigitacao.observe(elementoTexto);
+
+
+
+
+
+   
+const contadorEl = document.getElementById('contador-atletas');
+let contadorIniciado = false;
+
+const observerContador = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting && !contadorIniciado) {
+            contadorIniciado = true;
+            let atual = 0;
+            const meta = 200;
+            const duracao = 4000; 
+            const intervalo = duracao / meta;
+
+            const timer = setInterval(() => {
+                atual++;
+                contadorEl.textContent = atual;
+                if (atual >= meta) clearInterval(timer);
+            }, intervalo);
+        }
+    });
+}, { threshold: 0.5 });
+
+if (contadorEl) observerContador.observe(contadorEl);
+    </script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental.Gol - Pagamento Confirmado!</title>
+    <link rel="icon" type="image/png" href="imagens/logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, .font-heading { font-family: 'Montserrat', sans-serif; }
+
+        .text-brand-green { color: #26a69a; }
+        .bg-brand-green { background-color: #26a69a; }
+        .border-brand-green { border-color: #26a69a; }
+        .bg-dark-navy { background-color: #1a2533; }
+        .text-dark-navy { color: #1a2533; }
+        .bg-footer-navy { background-color: #0d151f; }
+
+        .hover\:bg-brand-green:hover { background-color: #26a69a !important; }
+        .hover\:text-brand-green:hover { color: #26a69a !important; }
+        .hover\:border-brand-green:hover { border-color: #26a69a !important; }
+
+        .shadow-glow { box-shadow: 0 0 40px rgba(38, 166, 154, 0.4); }
+
+        .btn-shine { position: relative; overflow: hidden; }
+        .btn-shine::after {
+            content: ''; position: absolute; top: -50%; left: -60%; width: 20%; height: 200%;
+            opacity: 0; transform: rotate(30deg);
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+        }
+        .btn-shine:hover::after { opacity: 1; left: 130%; transition: left 1.5s cubic-bezier(0.16,1,0.3,1), opacity 0.15s ease-out; }
+
+        
+        @keyframes scale-in {
+            0% { transform: scale(0); opacity: 0; }
+            70% { transform: scale(1.15); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .check-animate { animation: scale-in 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+       
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up-1 { animation: fade-up 0.6s ease 0.2s both; }
+        .fade-up-2 { animation: fade-up 0.6s ease 0.4s both; }
+        .fade-up-3 { animation: fade-up 0.6s ease 0.6s both; }
+        .fade-up-4 { animation: fade-up 0.6s ease 0.8s both; }
+        .fade-up-5 { animation: fade-up 0.6s ease 1.0s both; }
+
+
+      
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(38, 166, 154, 0.3); }
+            50% { box-shadow: 0 0 50px rgba(38, 166, 154, 0.7); }
+        }
+        .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+        
+
+
+.whatsapp-link {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    z-index: 99999;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.whatsapp-link svg {
+    width: 35px;
+    height: 35px;
+    position: relative;
+    z-index: 2;
+}
+.whatsapp-link::before,
+.whatsapp-link::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: #25d366;
+    opacity: 0.5;
+    z-index: 1;
+    animation: pulse-wave 2s infinite;
+}
+.whatsapp-link::after { animation-delay: 1s; }
+@keyframes pulse-wave {
+    0%   { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+.whatsapp-link:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.6);
+}
+.whatsapp-link:hover::before,
+.whatsapp-link:hover::after {
+    animation: none;
+    transform: scale(1);
+    opacity: 0;
+}
+.status-tooltip {
+    position: absolute;
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%) translateX(10px);
+    background: rgba(10, 20, 35, 0.9);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(37, 211, 102, 0.3);
+    padding: 8px 15px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+.status-tooltip::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-left: 6px solid rgba(10, 20, 35, 0.9);
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+}
+.whatsapp-link:hover .status-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+}
+
+
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+
+
+        .premium-reveal { opacity: 0; transform: translateY(30px); transition: all 1.2s cubic-bezier(0.25, 1, 0.3, 1); }
+.premium-reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-white text-gray-800 antialiased overflow-x-hidden">
+
+   
+
+    <header class="fixed top-0 w-full bg-white border-b border-gray-100 z-50 transition-all duration-500" id="navbar">
+        <nav class="container mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-2 hover:scale-105 transition-transform duration-500 cursor-pointer">
+                <img src="imagens/logo.png" alt="Mental.Gol Logo" class="h-10 md:h-12 object-contain">
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8 font-heading font-bold text-xs tracking-widest text-gray-600">
+                <a href="index.html" class="hover:text-brand-green transition-colors duration-300">HOME</a>
+                <a href="iq_tatico.html" class="hover:text-brand-green transition-colors duration-300">IQ TÁTICO</a>
+                <a href="dvd_highlights.html" class="hover:text-brand-green transition-colors duration-300">DVD/HIGHLIGHTS</a>
+                <a href="consultoria.html" class="hover:text-brand-green transition-colors duration-300">CONSULTORIA</a>
+            </div>
+
+            <a href="https://wa.me/5511999999999" target="_blank" class="bg-white border border-brand-green text-brand-green px-6 py-1.5 rounded text-xs font-bold tracking-widest hover:bg-brand-green hover:text-white font-heading btn-shine transition-all duration-300 transform hover:scale-105">FALE CONOSCO</a>
+        </nav>
+    </header>
+
+   
+<section id="hero" class="min-h-screen flex flex-col items-center justify-center pt-36 pb-16 px-4 bg-white relative overflow-hidden">
+
+   
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand-green/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 bg-dark-navy/3 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-64 h-64 bg-brand-green/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-2xl mx-auto text-center">
+
+       
+        <div class="check-animate w-28 h-28 bg-brand-green rounded-full flex items-center justify-center mx-auto mb-8 pulse-glow shadow-glow">
+            <i data-lucide="check" class="text-white w-14 h-14" style="stroke-width: 3px;"></i>
+        </div>
+
+    
+        <div class="fade-up-1">
+            <span class="text-brand-green font-heading font-bold tracking-widest text-xs uppercase mb-4 block">Pagamento Confirmado</span>
+          <h1 class="text-2xl md:text-4xl font-black text-dark-navy font-heading uppercase leading-tight mb-4 text-center">
+    Tudo certo!<br>
+    <span class="text-brand-green whitespace-nowrap">Bem-vindo ao próximo nível</span>
+</h1>
+        </div>
+
+            
+            <div class="fade-up-2 w-24 h-1.5 bg-brand-green mx-auto my-8 rounded-full shadow-glow"></div>
+
+            
+            <div class="fade-up-2">
+                <p class="text-gray-600 text-lg leading-relaxed font-medium mb-10">
+                    Seu pagamento foi processado com sucesso. Nossa equipe já recebeu seus dados e em breve entrará em 
+                    contato para dar início ao trabalho
+                </p>
+            </div>
+
+            <div class="fade-up-3 bg-gray-200 border border-gray-100 rounded-2xl p-8 mb-10 text-left shadow-sm">
+                <h3 class="font-black text-dark-navy uppercase font-heading text-sm tracking-widest mb-6 text-center">O que acontece agora?</h3>
+                <div class="space-y-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 bg-brand-green rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span class="text-white font-black text-xs font-heading">1</span>
+                        </div>
+                        <div>
+                            <p class="font-bold text-dark-navy text-sm">Confirmação por WhatsApp</p>
+                            <p class="text-gray-500 text-xs leading-relaxed mt-1">Nossa equipe entrará em 
+                                contato em até 24 horas para confirmar o recebimento e agendar a primeira reunião</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 bg-brand-green rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span class="text-white font-black text-xs font-heading">2</span>
+                        </div>
+                        <div>
+                            <p class="font-bold text-dark-navy text-sm">Envio dos jogos</p>
+                            <p class="text-gray-500 text-xs leading-relaxed mt-1">Você receberá as instruções
+                                 de como enviar as filmagens para que nossa equipe inicie a análise</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 bg-brand-green rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span class="text-white font-black text-xs font-heading">3</span>
+                        </div>
+                        <div>
+                            <p class="font-bold text-dark-navy text-sm">Início da sua evolução</p>
+                            <p class="text-gray-500 text-xs leading-relaxed mt-1">Com o material em mãos,
+                                 nossos analistas constroem o seu perfil e o processo começa. <br>Prepare-se.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+           
+            <div class="fade-up-4 flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://wa.me/5511999999999" target="_blank" class="inline-flex items-center justify-center gap-2 bg-[#25d366] text-white font-heading font-black text-sm px-8 py-4 rounded-xl uppercase tracking-widest shadow-lg hover:scale-105 transition-transform duration-300 btn-shine">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                    Falar no WhatsApp
+                </a>
+              <a href="index.html" 
+   class="inline-flex items-center justify-center gap-2 bg-white border-2 border-dark-navy text-dark-navy font-heading font-black text-sm px-8 py-4 rounded-xl uppercase tracking-widest transition-all duration-300 btn-shine"
+   onmouseover="this.style.backgroundColor='#1a2533'; this.style.color='white';"
+   onmouseout="this.style.backgroundColor='white'; this.style.color='#1a2533';">
+    <i data-lucide="home" class="w-4 h-4"></i>
+    Voltar ao site
+</a>
+            </div>
+
+            <div class="fade-up-5 mt-12">
+                <p class="text-gray-800 text-sm font-medium italic">
+                    "Porque talento chama atenção. Mas quem joga com a mente, domina o jogo"
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+        <footer class="bg-footer-navy py-12 px-4 text-white border-t border-gray-900">
+        <div class="container mx-auto text-center premium-reveal">
+            <img src="imagens/logo.png" alt="Mental.Gol Logo" class="h-12 mx-auto mb-4 object-contain">
+            <p class="text-gray-600 text-xs uppercase tracking-widest mb-8">Inteligência Tática para a Elite do Futuro.</p>
+            
+            <div class="flex flex-wrap justify-center gap-6 mb-8 font-heading font-bold text-xs tracking-widest text-gray-400">
+                <a href="index.html" class="hover:text-brand-green transition-colors">HOME</a>
+                <a href="iq_tatico.html" class="hover:text-brand-green transition-colors">IQ TÁTICO</a>
+                <a href="dvd_highlights.html" class="hover:text-brand-green transition-colors">DVD/HIGHLIGHTS</a>
+                <a href="consultoria.html" class="hover:text-brand-green transition-colors">CONSULTORIA</a>
+            </div>
+
+            <div class="flex justify-center gap-6 mb-8">
+                <a href="https://www.instagram.com/mental.gol/" target="_blank" class="text-gray-500 hover:text-brand-green hover:-translate-y-1 transition-all duration-300">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+
+                <!--
+                <a href="https://www.facebook.com/p/Mental-Gol-100090556205946/" target="_blank" class="text-gray-500 hover:text-brand-green hover:-translate-y-1 transition-all duration-300">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                </a>
+                -->
+                <!--
+                <a href="mailto:mentalgolanalise@gmail.com" target="_blank" class="text-gray-500 hover:text-brand-green hover:-translate-y-1 transition-all duration-300">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                </a>
+                -->
+
+                <!-- SVG Ícone do WhatsApp -->
+                <a href="#" target="_blank" class="text-gray-500 hover:text-brand-green hover:-translate-y-1 transition-all duration-300">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path>
+                        <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"></path>
+                    </svg>
+                </a>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-800/50 flex flex-col md:flex-row items-center justify-center gap-2 text-xs text-gray-400 uppercase tracking-widest text-center">
+                <p>&copy; 2026 Mental.Gol &bull; Todos os direitos reservados &bull;</p>
+                <div class="flex items-center gap-2">
+                    <span>Desenvolvido por Mythros Digital</span>
+                    <a href="https://mythrosdigital.com/" target="_blank" class="transition-all duration-500 ease-out transform hover:-translate-y-1 hover:scale-110 hover:opacity-75">
+                        <img src="imagens/logo_mythros.png" alt="Mythros Digital" class="h-10 object-contain">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+  <a href="https://wa.me/5511999999999?" class="whatsapp-link" target="_blank">
+        <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+        </svg>
+        <span class="status-tooltip">Online Agora</span>
+    </a>
+
+    <script>
+    lucide.createIcons();
+
+  
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('active');
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.premium-reveal').forEach((el) => observer.observe(el));
+
+    
+</script>
+</body>
+</html>
