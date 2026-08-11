@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /obrigado.html
+Disallow: /404.html
+Disallow: /pagamento.php
+
+Sitemap: https://mentalgol.com.br/sitemap.xml

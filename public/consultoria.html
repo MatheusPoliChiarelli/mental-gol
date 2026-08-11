@@ -3,9 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mental.Gol - Consultoria Tática Individual</title>
-     <link rel="icon" type="image/png" href="imagens/logo.png">
 
+    <!-- SEO Básico -->
+    <title>Consultoria Tática Individual para Atletas de Futebol | Mental.Gol</title>
+    <meta name="description" content="Consultoria tática individual de elite para atletas de futebol. Desenvolva sua leitura de jogo, tome decisões mais rápidas e domine o campo com a Mental.Gol.">
+    <meta name="keywords" content="consultoria futebol individual, mentoria tática futebol, leitura de jogo futebol, desenvolvimento atleta futebol, inteligência tática futebol, Mental.Gol consultoria">
+    <meta name="author" content="Mental.Gol">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://mentalgol.com.br/consultoria.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mentalgol.com.br/consultoria.html">
+    <meta property="og:title" content="Consultoria Tática Individual para Atletas | Mental.Gol">
+    <meta property="og:description" content="Mentoria individual de elite para atletas que querem pensar mais rápido e decidir melhor dentro de campo.">
+    <meta property="og:image" content="https://mentalgol.com.br/imagens/consultoria.png">
+    <meta property="og:image:alt" content="Consultoria tática individual para atletas de futebol">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Mental.Gol">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Consultoria Tática Individual | Mental.Gol">
+    <meta name="twitter:description" content="Mentoria individual de elite para atletas de futebol que querem chegar ao próximo nível.">
+    <meta name="twitter:image" content="https://mentalgol.com.br/imagens/consultoria.png">
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Consultoria Tática Individual",
+      "provider": {
+        "@type": "Organization",
+        "name": "Mental.Gol",
+        "url": "https://mentalgol.com.br"
+      },
+      "description": "Consultoria tática individual de elite para atletas de futebol que querem desenvolver leitura de jogo e tomada de decisão.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Plano Bronze",
+          "price": "699.90",
+          "priceCurrency": "BRL"
+        },
+        {
+          "@type": "Offer",
+          "name": "Plano Prata",
+          "price": "999.90",
+          "priceCurrency": "BRL"
+        },
+        {
+          "@type": "Offer",
+          "name": "Plano Ouro",
+          "price": "1299.90",
+          "priceCurrency": "BRL"
+        }
+      ],
+      "areaServed": "BR",
+      "serviceType": "Consultoria Esportiva"
+    }
+    </script>
+
+    <link rel="icon" type="image/png" href="imagens/logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -42,7 +102,7 @@
 
 
 
-        
+        /* Utilitários de Hover Fixos */
 .hover\:bg-brand-green:hover { background-color: #26a69a !important; }
 .hover\:text-brand-green:hover { color: #26a69a !important; }
 .hover\:border-brand-green:hover { border-color: #26a69a !important; }
@@ -55,7 +115,7 @@
 
 
 
-
+/* Borda dinâmica verde + animação */
 .card-wrapper-green { position: relative; z-index: 1; border-radius: 1.5rem; }
 .card-glow-green { position: absolute; inset: 0; border-radius: 1.5rem; overflow: hidden; z-index: 0; }
 .card-glow-green { position: absolute; inset: 0; border-radius: 1rem; overflow: hidden; z-index: 0; }
@@ -76,7 +136,7 @@
 
 
 
-
+/* --- BOTÃO FLUTUANTE WHATSAPP --- */
 .whatsapp-link {
     position: fixed;
     bottom: 30px;
@@ -683,10 +743,10 @@
         
         window.dispatchEvent(new Event('scroll'));
 
-        
+        // Configuração do WhatsApp da Empresa
         const TELEFONE_EMPRESA = "5511999999999"; 
 
-        
+        // Função responsável por exibir o formulário ao clicar nos botões dos planos
         function selecionarPlano(nomePlano) {
             const containerForm = document.getElementById("container-formulario");
             const inputPlano = document.getElementById("input-plano");
@@ -699,38 +759,38 @@
             inputPlano.value = nomePlano;
             tituloPlano.textContent = "Plano " + nomePlano;
 
-            
+            // Mostra o container principal do formulário
             containerForm.classList.remove("hidden");
 
-          
+            // Deslocamento suave até à área de preenchimento
             setTimeout(() => {
                 containerForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }, 100);
         }
 
-        
+        // Evento que escuta o envio do formulário
         document.getElementById("form-consultoria").addEventListener("submit", function(event) {
             event.preventDefault(); 
             
             const form = event.target;
             const formData = new FormData(form);
 
-          
+            // 1. Gera a URL do WhatsApp imediatamente
             const mensagemBase = "Tenho interesse em fazer a consultoria tática individual e levar meu futebol para um próximo nível";
             const urlWhatsapp = `https://wa.me/${TELEFONE_EMPRESA}?text=${encodeURIComponent(mensagemBase)}`;
 
-           
+            // 2. Abre o WhatsApp num novo separador imediatamente (Evita bloqueadores de pop-up)
             window.open(urlWhatsapp, '_blank');
 
-            
+            // 3. Alimenta o botão de segurança/reserva da tela de sucesso
             document.getElementById("link-reserva-whatsapp").href = urlWhatsapp;
 
-           
+            // 4. Efeito Visual: Esconde o formulário e ativa a tela de sucesso
             document.getElementById("conteudo-formulario-ativo").classList.add("hidden");
             document.getElementById("mensagem-sucesso").classList.remove("hidden");
             lucide.createIcons();
 
-         
+            // 5. Envia as informações para o e-mail em segundo plano
             fetch(form.action, {
                 method: form.method,
                 body: formData,
@@ -750,16 +810,20 @@
 
 
 
-
+// Seleção de planos da consultoria
 document.querySelectorAll('.btn-plano-consultoria').forEach(function(botao) {
     botao.addEventListener('click', function() {
+        // Reset todos
         document.querySelectorAll('.btn-plano-consultoria').forEach(function(btn) {
             btn.innerText = 'Selecionar';
             btn.style.boxShadow = '';
         });
+
+        // Aplica no selecionado
         this.innerText = 'Selecionado ✓';
         this.style.boxShadow = '0 0 40px rgba(38, 166, 154, 0.4)';
 
+        // Pega o nome do plano e abre o formulário
         const plano = this.closest('.card-plano-consultoria').getAttribute('data-plano');
         selecionarPlano(plano);
     });

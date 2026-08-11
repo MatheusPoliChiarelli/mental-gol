@@ -3,11 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mental.Gol - Evolução Constante</title>
     <link rel="icon" type="image/png" href="imagens/logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+
+
+  
+<title>Mental.Gol | Inteligência Tática para Atletas de Futebol</title>
+<meta name="description" content="Cursos táticos, DVD/Highlights profissional e consultoria de elite para atletas de futebol. Evolua sua leitura de jogo com a Mental.Gol.">
+<meta name="keywords" content="futebol tático, inteligência de jogo, curso futebol, DVD highlights atleta, consultoria futebol, leitura de jogo, mental futebol">
+<meta name="author" content="Mental.Gol">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mentalgol.com.br/">
+
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mentalgol.com.br/">
+<meta property="og:title" content="Mental.Gol | Inteligência Tática para Atletas de Futebol">
+<meta property="og:description" content="Cursos táticos, DVD/Highlights profissional e consultoria individual para atletas que querem chegar ao próximo nível.">
+<meta property="og:image" content="https://mentalgol.com.br/imagens/logo.png">
+<meta property="og:image:alt" content="Logo da Mental.Gol, evolução tática para atletas de futebol">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Mental.Gol">
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mental.Gol | Inteligência Tática para Atletas">
+<meta name="twitter:description" content="Cursos táticos, DVD/Highlights profissional e consultoria individual para atletas de futebol.">
+<meta name="twitter:image" content="https://mentalgol.com.br/imagens/logo.png">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Mental.Gol",
+  "url": "https://mentalgol.com.br",
+  "logo": "https://mentalgol.com.br/imagens/logo.png",
+  "description": "Empresa especializada em desenvolvimento tático de atletas de futebol.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Ribeirão Preto",
+    "addressRegion": "SP",
+    "addressCountry": "BR"
+  },
+  "sameAs": [
+    "https://www.instagram.com/mental.gol/"
+  ]
+}
+</script>
+
+
     <style>
         html { 
              scroll-behavior: smooth; 
@@ -18,7 +66,7 @@
         }
         h1, h2, h3, h4, h5, .font-heading { font-family: 'Montserrat', sans-serif; }
         
-        
+        /* Cores base */
         .text-brand-green { color: #26a69a; }
         .bg-brand-green { background-color: #26a69a; }
         .border-brand-green { border-color: #26a69a; }
@@ -26,7 +74,7 @@
         .text-dark-navy { color: #1a2533; }
         .bg-footer-navy { background-color: #0d151f; }
         
-        
+        /* Utilitários de Hover Fixos (Resolve o bug de ficar invisível) */
         .hover\:bg-brand-green:hover { background-color: #26a69a !important; }
         .hover\:text-brand-green:hover { color: #26a69a !important; }
         .hover\:border-brand-green:hover { border-color: #26a69a !important; }
@@ -36,7 +84,7 @@
         
         .shadow-glow { box-shadow: 0 0 40px rgba(38, 166, 154, 0.4); }
         
-        
+        /* Premium Scroll Reveal Animations (Apple-like) */
         .premium-reveal {
             opacity: 0;
             transform: translateY(30px) scale(0.98);
@@ -51,7 +99,7 @@
         .delay-100 { transition-delay: 100ms; } 
         .delay-200 { transition-delay: 200ms; }
 
-      
+        /* Shine Effect for Buttons */
         .btn-shine { position: relative; overflow: hidden; }
         .btn-shine::after {
             content: ''; position: absolute; top: -50%; left: -60%; width: 20%; height: 200%; opacity: 0; transform: rotate(30deg);
@@ -60,7 +108,7 @@
         .btn-shine:hover::after { opacity: 1; left: 130%; transition: left 1.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease-out; }
 
 
-        
+        /* Efeito de Brilho com a cor verde #26A69A oficial do site */
         .btn-shine-brand { position: relative; overflow: hidden; }
         .btn-shine-brand::after {
             content: ''; position: absolute; top: -50%; left: -60%; width: 20%; height: 200%; opacity: 0; transform: rotate(30deg);
@@ -70,12 +118,12 @@
         .btn-shine-brand:hover::after { opacity: 1; left: 130%; transition: left 1.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease-out; }
 
 
-        
+        /* Efeito de Borda Dinâmica (Luz Giratória) */
         .card-wrapper {
             position: relative;
-            border-radius: 1rem; 
-            padding: 5px; 
-            background-color: #f3f4f6; 
+            border-radius: 1rem; /* rounded-2xl */
+            padding: 5px; /* Espessura da borda mágica */
+            background-color: #f3f4f6; /* Cor da borda inativa (cinza muito clarinho) */
             overflow: hidden;
             z-index: 1;
             display: flex;
@@ -86,9 +134,9 @@
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 250%; 
+            width: 250%; /* Garante que a luz cubra os cantos ao girar */
             height: 250%;
-           
+            /* O gradiente que cria o feixe de luz verde (#26a69a) */
             background: conic-gradient(from 0deg, transparent 80%, #26a69a 100%);
             animation: spin-light 4s linear infinite;
             transform: translate(-50%, -50%);
@@ -101,7 +149,7 @@
         }
         .card-content {
             background-color: #ffffff;
-            border-radius: 0.875rem; 
+            border-radius: 0.875rem; /* Um pouco menor para encaixar dentro da borda */
             display: flex;
             flex-direction: column;
             flex-grow: 1;
@@ -111,7 +159,7 @@
         }
 
 
-        
+        /* Efeito de Borda Dinâmica Branca (Especial para Cards Escuros) */
         .card-wrapper-white {
             position: relative;
             z-index: 1;
@@ -119,8 +167,8 @@
         .card-glow-white {
             position: absolute;
             inset: 0;
-            border-radius: 5px; 
-            background-color: rgba(255, 255, 255, 0.08); 
+            border-radius: 5px; /* rounded-2xl */
+            background-color: rgba(255, 255, 255, 0.08); /* Cor da borda sutil quando inativa */
             overflow: hidden;
             z-index: 0;
         }
@@ -137,13 +185,13 @@
             opacity: 0;
             transition: opacity 0.5s ease-in-out;
         }
-        
+        /* Ativa a luz branca ao passar o rato no card */
         .card-wrapper-white:hover .card-glow-white::before {
             opacity: 1;
         }
 
 
-        
+        /* Efeito de Cursor para o Texto Digitado */
         .cursor-digitando::after {
             content: '|';
             animation: piscar-cursor 0.8s infinite;
@@ -156,8 +204,8 @@
 
 
         
-
-        /* BOTÃO FLUTUANTE WHATSAPP */
+/* --------------------------------------------------------------------------------------*/
+        /* --- BOTÃO FLUTUANTE WHATSAPP (EFEITO PULSE) --- */
         .whatsapp-link {
             position: fixed;
             bottom: 30px;
@@ -165,7 +213,7 @@
             width: 65px;
             height: 65px;
             
-           
+            /* Gradiente para dar profundidade, não apenas chapado */
             background: linear-gradient(135deg, #25d366, #128c7e);
             color: #fff;
             
@@ -175,24 +223,24 @@
             align-items: center;
             text-decoration: none;
             
-            
+            /* Sombra Neon Verde */
             box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
             
-            
+            /* Garante que fique acima de tudo */
             z-index: 99999;
             
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efeito elástico */
         }
 
-       
+        /* O Ícone (Adaptado para o SVG nativo) */
         .whatsapp-link svg {
             width: 35px;
             height: 35px;
             position: relative;
-            z-index: 2; 
+            z-index: 2; /* Fica acima da animação de pulso */
         }
 
-        
+        /* --- EFEITO PULSE (A ONDA DE ENERGIA) --- */
         .whatsapp-link::before,
         .whatsapp-link::after {
             content: '';
@@ -205,12 +253,12 @@
             background: #25d366;
             opacity: 0.5;
             z-index: 1;
-            
+            /* Animação infinita */
             animation: pulse-wave 2s infinite;
         }
 
         .whatsapp-link::after {
-            animation-delay: 1s; 
+            animation-delay: 1s; /* Segunda onda com atraso */
         }
 
         @keyframes pulse-wave {
@@ -219,21 +267,21 @@
                 opacity: 0.6;
             }
             100% {
-                transform: scale(1.6); 
-                opacity: 0; 
+                transform: scale(1.6); /* Cresce 60% */
+                opacity: 0; /* Desaparece */
             }
         }
 
-       
+        /* --- TOOLTIP "ONLINE AGORA" --- */
         .status-tooltip {
             position: absolute;
-            right: 80px; 
+            right: 80px; /* Fica à esquerda do botão */
             top: 50%;
             transform: translateY(-50%) translateX(10px);
             
-            background: rgba(10, 20, 35, 0.9); 
+            background: rgba(10, 20, 35, 0.9); /* Escuro tech */
             backdrop-filter: blur(5px);
-            border: 1px solid rgba(37, 211, 102, 0.3); 
+            border: 1px solid rgba(37, 211, 102, 0.3); /* Borda verde sutil */
             
             padding: 8px 15px;
             border-radius: 6px;
@@ -248,7 +296,7 @@
             transition: all 0.3s ease;
         }
 
-        
+        /* A setinha do tooltip apontando para o botão */
         .status-tooltip::after {
             content: '';
             position: absolute;
@@ -260,19 +308,19 @@
             border-bottom: 6px solid transparent;
         }
 
-     
+        /* --- INTERAÇÃO (HOVER) --- */
         .whatsapp-link:hover {
-            transform: translateY(-5px) scale(1.05); 
+            transform: translateY(-5px) scale(1.05); /* Sobe e cresce um pouco */
             box-shadow: 0 10px 25px rgba(37, 211, 102, 0.6);
         }
 
         .whatsapp-link:hover .status-tooltip {
             opacity: 1;
             visibility: visible;
-            transform: translateY(-50%) translateX(0);
+            transform: translateY(-50%) translateX(0); /* Entra suavemente */
         }
 
-        
+        /* Para o pulso ao passar o mouse para não distrair */
         .whatsapp-link:hover::before,
         .whatsapp-link:hover::after {
             animation: none;
@@ -297,7 +345,7 @@
             100% { transform: translate(-50%, -50%) rotate(360deg); }
         }
         
-       
+        /* Floating Animation for Hero Image */
         @keyframes float {
             0% { transform: translateY(0px); }
             50% { transform: translateY(-10px); }
@@ -308,7 +356,7 @@
 </head>
 <body class="bg-white text-gray-800 antialiased overflow-x-hidden">
 
-    
+    <!-- Header / Navbar -->
     <header class="fixed top-0 w-full bg-white border-b border-gray-100 z-50 transition-all duration-500" id="navbar">
         <nav class="container mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
             <a href="#hero" class="flex items-center gap-2 hover:scale-105 transition-transform duration-500 cursor-pointer">
@@ -326,14 +374,14 @@
         </nav>
     </header>
 
-    
+    <!-- Hero Section -->
     <section id="hero" class="pt-32 pb-20 px-4 min-h-[90vh] flex flex-col justify-center relative overflow-hidden">
         <!-- Fundo subtil de luxo opcional -->
         <div class="absolute top-0 right-0 w-96 h-96 bg-brand-green/5 rounded-full blur-3xl pointer-events-none -z-10 translate-x-1/3 -translate-y-1/4"></div>
 
         <div class="container mx-auto max-w-6xl flex flex-col lg:flex-row items-center gap-12 relative z-10">
             <div class="lg:w-1/2 space-y-6 premium-reveal">
-                <span class="text-brand-green font-bold tracking-widest text-xs uppercase block mb-2">Evolução Constante</span>
+                <span class="text-brand-green font-bold tracking-widest text-xs uppercase block mb-2">Inteligência Tática para Atletas de Futebol</span>
                 <h1 class="text-3xl md:text-4xl lg:text-5xl font-black leading-snug text-dark-navy font-heading uppercase tracking-wide">
     FUTEBOL É JOGADO COM OS PÉS,<br>
     <span class="text-brand-green">MAS É DECIDIDO PELA MENTE</span>
@@ -350,13 +398,13 @@
             
             <div class="lg:w-1/2 w-full premium-reveal delay-100">
                 <div class="rounded-2xl overflow-hidden shadow-2xl animate-float border-4 border-white">
-    <img src="imagens/hero-atleta.jpg" alt="Jogador de Futebol" class="w-full h-[320px] md:h-[400px] lg:h-[580px] object-cover object-top">
+    <img src="imagens/hero-atleta.jpg" alt="Atleta de futebol em campo aplicando leitura tática de jogo" class="w-full h-[320px] md:h-[400px] lg:h-[580px] object-cover object-top">
 </div>
             </div>
         </div>
     </section>
 
-    
+    <!-- A Realidade dos Números Section -->
     <section class="py-24 bg-dark-navy px-4 text-white">
         <div class="container mx-auto max-w-6xl flex flex-col lg:flex-row items-center gap-16">
             <!-- Coluna dos Números -->
@@ -377,7 +425,7 @@
                 </div>
             </div>
 
-            
+            <!-- Coluna do Card de Método -->
             <div class="lg:w-1/2 w-full premium-reveal delay-200 card-wrapper-white transform hover:-translate-y-2 transition-transform duration-500">
                 
                 <div class="card-glow-white"></div>
@@ -388,9 +436,9 @@
                         Começar Evolução
                     </div>
                     
-                    <h3 class="text-3xl md:text-4xl font-black text-white font-heading uppercase leading-tight mb-6 mt-4">
+                    <h2 class="text-3xl md:text-4xl font-black text-white font-heading uppercase leading-tight mb-6 mt-4">
                         O talento te leva aos testes, a <br><span class="text-brand-green">evolução do seu jogo</span> te mantém no clube
-                    </h3>
+                    </h2>
                     
                     <p class="text-gray-400 text-sm leading-relaxed mb-10">
                         Na Mental.Gol, entregamos o conhecimento tático que os clubes de elite exigem, mas não têm tempo de ensinar
@@ -404,7 +452,7 @@
         </div>
     </section>
 
-
+<!-- Por onde começar Section -->
 <section class="py-24 px-4 bg-white border-b border-gray-100">
     <div class="container mx-auto max-w-2xl text-center premium-reveal">
         <h2 class="text-3xl md:text-4xl font-black text-dark-navy font-heading uppercase mb-4">POR ONDE COMEÇAR?</h2>
@@ -425,7 +473,7 @@
 </section>
 
 
-
+ <!-- Nossos Produtos Section -->   
   <section id="produtos" class="py-24 px-4 bg-gray-50">
         <div class="container mx-auto max-w-6xl">
             <div class="text-center mb-16 premium-reveal">
@@ -437,7 +485,7 @@
                 <div class="card-wrapper p-[7px] bg-gray-300 shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 premium-reveal">
                     <div class="card-content">
                         <div class="h-48 overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600" alt="Cursos" class="w-full h-full object-cover">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600" alt="Curso de inteligência tática para atletas de futebol Mental.Gol" class="w-full h-full object-cover">
                         </div>
                         <div class="p-8 flex flex-col flex-grow text-center">
                             <h3 class="text-2xl font-black text-dark-navy mb-4 font-heading">Cursos</h3>
@@ -452,7 +500,7 @@
                 <div class="card-wrapper p-[7px] bg-gray-300 shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 premium-reveal delay-100">
                     <div class="card-content">
                         <div class="h-48 overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=600" alt="Highlights Pro" class="w-full h-full object-cover">
+                            <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=600" alt="DVD e Highlights profissionais de atleta de futebol para clubes e olheiros" class="w-full h-full object-cover">
                         </div>
                         <div class="p-8 flex flex-col flex-grow text-center">
                             <h3 class="text-2xl font-black text-dark-navy mb-4 font-heading">Highlights Pro</h3>
@@ -467,7 +515,7 @@
                 <div class="card-wrapper p-[7px] bg-gray-300 shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 premium-reveal delay-200">
                     <div class="card-content">
                         <div class="h-48 overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&q=80&w=600" alt="Consultoria" class="w-full h-full object-cover">
+                            <img src="https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&q=80&w=600" alt="Consultoria tática individual para atletas de futebol" class="w-full h-full object-cover">
                         </div>
                         <div class="p-8 flex flex-col flex-grow text-center">
                             <h3 class="text-2xl font-black text-dark-navy mb-4 font-heading">Consultoria</h3>
@@ -483,7 +531,7 @@
     </section>
 
 
-   
+    <!-- Nossa Metodologia Section -->
     <section id="metodos" class="py-24 px-4 bg-dark-navy text-white text-center">
         <div class="container mx-auto max-w-5xl premium-reveal">
             <h2 class="text-3xl md:text-4xl font-black font-heading uppercase mb-6">NOSSA METODOLOGIA</h2>
@@ -514,7 +562,7 @@ Unimos a experiência prática do alto rendimento com o conhecimento científico
         </div>
     </section>
 
-    
+    <!-- Banner Quote Section -->
     <section class="py-24 px-4 bg-brand-green text-white text-center">
         <div class="container mx-auto max-w-4xl premium-reveal">
             <i data-lucide="quote" class="w-16 h-16 mx-auto mb-8 opacity-40 fill-white"></i>
@@ -534,7 +582,7 @@ Unimos a experiência prática do alto rendimento com o conhecimento científico
         </div>
     </section>
 
-
+    <!-- Resultados Reais / Depoimentos Section -->
     <section class="py-24 px-4 bg-white">
         <div class="container mx-auto max-w-5xl">
             <div class="text-center mb-16 premium-reveal">
@@ -558,7 +606,7 @@ Unimos a experiência prática do alto rendimento com o conhecimento científico
                             "Sempre fui rápido, mas errava muito passe. O curso me ensinou a olhar antes de receber. Agora tenho muito mais tempo pra pensar"
                         </p>
                         <div class="flex items-center gap-4">
-                           <img src="imagens/atleta_sub15.png" alt="Gabriel M." class="w-12 h-12 rounded-full object-cover bg-gray-200">
+                           <img src="imagens/atleta_sub15.png" alt="Gabriel M., atleta Sub-15, depoimento sobre a Mental.Gol" class="w-12 h-12 rounded-full object-cover bg-gray-200">
                             <div>
                                 <p class="font-bold text-dark-navy text-sm font-heading">Gabriel M.</p>
                                 <p class="text-xs text-gray-500">Atleta Sub-15</p>
@@ -581,7 +629,7 @@ Unimos a experiência prática do alto rendimento com o conhecimento científico
                             "Meu filho parou de correr igual louco e começou a jogar bola. O treinador dele veio me perguntar o que tinha acontecido, porque a leitura de jogo dele mudou em 3 semanas"
                         </p>
                         <div class="flex items-center gap-4">
-                            <img src="imagens/pai_atleta.png" alt="Ricardo S." class="w-12 h-12 rounded-full object-cover bg-gray-200">
+                            <img src="imagens/pai_atleta.png" alt="Ricardo S., pai de atleta Sub-13, depoimento sobre a Mental.Gol" class="w-12 h-12 rounded-full object-cover bg-gray-200">
                             <div>
                                 <p class="font-bold text-dark-navy text-sm font-heading">Ricardo S.</p>
                                 <p class="text-xs text-gray-500">Pai de Atleta Sub-13</p>
@@ -602,7 +650,7 @@ Unimos a experiência prática do alto rendimento com o conhecimento científico
 
 
 
-
+<!-- Footer -->
     <footer class="bg-footer-navy py-12 px-4 text-white border-t border-gray-900">
         <div class="container mx-auto text-center premium-reveal">
             <img src="imagens/logo.png" alt="Mental.Gol Logo" class="h-12 mx-auto mb-4 object-contain">
@@ -642,7 +690,7 @@ Unimos a experiência prática do alto rendimento com o conhecimento científico
                 </a>
                 -->
 
-                <!-- SVG Ícone do WhatsApp  -->
+                <!-- SVG Ícone do WhatsApp (Outline Corrigido) -->
                 <a href="#" target="_blank" class="text-gray-500 hover:text-brand-green hover:-translate-y-1 transition-all duration-300">
                     <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path>
@@ -652,12 +700,12 @@ Unimos a experiência prática do alto rendimento com o conhecimento científico
             </div>
             
             <div class="pt-8 border-t border-gray-800/50 flex flex-col md:flex-row items-center justify-center gap-2 text-xs text-gray-400 uppercase tracking-widest text-center">
-                
+                <!-- Usando &bull; para gerar a bolinha perfeita de separação -->
                 <p>&copy; 2026 Mental.Gol &bull; Todos os direitos reservados &bull;</p>
                 
                 <div class="flex items-center gap-2">
                     <span>Desenvolvido por Mythros Digital</span>
-                    
+                    <!-- Hover premium: transition-all, duration-500, scale e translate -->
                     <a href="https://mythrosdigital.com/" target="_blank" class="transition-all duration-500 ease-out transform hover:-translate-y-1 hover:scale-110 hover:opacity-75">
                         <img src="imagens/logo_mythros.png" alt="Mythros Digital" class="h-10 object-contain">
                     </a>
@@ -666,11 +714,11 @@ Unimos a experiência prática do alto rendimento com o conhecimento científico
         </div>
     </footer>
 
-
+    <!-- Botão WhatsApp Flutuante -->
 <!-- Botão WhatsApp Flutuante -->
     <a href="https://wa.me/5511999999999?" class="whatsapp-link" target="_blank">
         
-        
+        <!-- Ícone em SVG (Substitui o FontAwesome) -->
         <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
         </svg>
@@ -693,9 +741,9 @@ Unimos a experiência prática do alto rendimento com o conhecimento científico
 
 
 
-       
+        // --- LOGICA DO EFEITO DE DIGITAÇÃO ---
         const elementoTexto = document.getElementById("texto-digitado");
-        
+        // Defina aqui a frase exata que quer digitar
         const fraseCompleto = '"Criamos o atleta que os clubes estão desesperados para encontrar"'; 
         
         const observerDigitacao = new IntersectionObserver((entries) => {
@@ -703,27 +751,27 @@ Unimos a experiência prática do alto rendimento com o conhecimento científico
                 if (entry.isIntersecting) {
                     let index = 0;
                     elementoTexto.classList.add("cursor-digitando");
-                    elementoTexto.innerHTML = "";
+                    elementoTexto.innerHTML = ""; // Garante que começa vazio
 
                     function iniciarDigitacao() {
                         if (index < fraseCompleto.length) {
                             elementoTexto.innerHTML += fraseCompleto.charAt(index);
                             index++;
-                            
+                            // 50ms é a velocidade entre cada letra. Se quiser mais rápido, diminua para 40ms.
                             setTimeout(iniciarDigitacao, 50); 
                         } else {
-                            
+                            // Quando termina de digitar, remove o cursor após 2 segundos
                             setTimeout(() => {
                                 elementoTexto.classList.remove("cursor-digitando");
                             }, 2000);
                         }
                     }
                     
-                    iniciarDigitacao();//
-                    observerDigitacao.unobserve(entry.target);  
+                    iniciarDigitacao();
+                    observerDigitacao.unobserve(entry.target); // Executa o efeito apenas uma vez
                 }
             });
-        }, { threshold: 0.3 }); 
+        }, { threshold: 0.3 }); // Começa quando 30% da seção estiver visível
 
         observerDigitacao.observe(elementoTexto);
 
@@ -731,7 +779,7 @@ Unimos a experiência prática do alto rendimento com o conhecimento científico
 
 
 
-   
+        // Contador de atletas
 const contadorEl = document.getElementById('contador-atletas');
 let contadorIniciado = false;
 
@@ -741,7 +789,7 @@ const observerContador = new IntersectionObserver((entries) => {
             contadorIniciado = true;
             let atual = 0;
             const meta = 200;
-            const duracao = 4000; 
+            const duracao = 4000; // 2 segundos
             const intervalo = duracao / meta;
 
             const timer = setInterval(() => {
